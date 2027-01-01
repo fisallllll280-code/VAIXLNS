@@ -1,0 +1,69 @@
+{
+  "task_id": "VAIXLNS-REPOSITORY-TASK-ROUTER-001",
+  "version": "1.0.0",
+  "objective": "Create a single governed task-routing catalog and a PowerShell 5.1 command that maps task intents to existing VAIXLNS repository surfaces, registered agent roles, and repository-owned CI workflows without duplicating runtimes or granting cross-repository authority.",
+  "base_branch": "main",
+  "base_commit": "a2f375b5f187a731accf4cd3e26b901b60e3ca3f",
+  "working_branch": "feat/apple-foundation-models-verification",
+  "allowed_paths": [
+    ".claude/contracts/VAIXLNS-REPOSITORY-TASK-ROUTER-001.json",
+    "registry/repository-task-routing.v1.json",
+    "docs/integration/VAIXLNS_REPOSITORY_TASK_ROUTING_V1.md",
+    "scripts/vaixlns-task.ps1",
+    "tests/test_repository_task_routing.py",
+    ".github/workflows/vaixlns-conformance.yml"
+  ],
+  "forbidden_paths": [
+    "project.genome",
+    "docs/canonical/**",
+    "registry/omega/**",
+    "schemas/**",
+    "secrets/**",
+    "external repositories",
+    "deployment configuration"
+  ],
+  "allowed_operations": [
+    "read repository metadata and workflow files",
+    "record pinned repository revisions and existing CI evidence",
+    "create additive task-to-repository and task-to-agent mappings",
+    "create a dry-run-first PowerShell 5.1 CLI",
+    "dispatch only existing workflows that explicitly declare workflow_dispatch when the operator passes -ConfirmExecution"
+  ],
+  "forbidden_operations": [
+    "merge or push to protected branches",
+    "modify external repositories",
+    "clone and execute unreviewed repository code",
+    "deploy or publish",
+    "create or alter credentials",
+    "write to external services",
+    "promote unverified system identities",
+    "run workflows without explicit operator confirmation",
+    "delete, rename, or rewrite historical records"
+  ],
+  "constraints": {
+    "default_mode": "PLAN_ONLY",
+    "identity_unverified_blocks_live_activation": true,
+    "workflow_dispatch_required_for_manual_run": true,
+    "pinned_revision_must_match_before_dispatch": true,
+    "ci_success_is_not_production_readiness": true,
+    "naxlns_identity": "UNVERIFIED"
+  },
+  "acceptance_commands": [
+    "python -m unittest tests.test_repository_task_routing -v",
+    "python -m json.tool registry/repository-task-routing.v1.json",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/vaixlns-task.ps1 -Action List"
+  ],
+  "required_checks": [
+    "Every route references an existing registered agent ID.",
+    "Every repository route identifies a concrete repository, branch, and source revision.",
+    "CI status is bound to the exact SHA and run ID; stale or missing evidence remains unknown.",
+    "NAXLNS is not live-activated while VLNS identity remains unresolved.",
+    "Only workflows with workflow_dispatch are marked dispatchable.",
+    "The PowerShell command defaults to planning and requires -ConfirmExecution to dispatch.",
+    "Before dispatch, current branch SHA must equal the pinned SHA in the routing catalog.",
+    "No deployment, publication, secrets, or external writes are performed."
+  ],
+  "rollback_recovery": "Close the pull request without merging if tests or review fail. Preserve all commits, logs, and evidence; do not reset or delete the branch.",
+  "independent_verification": "GitHub Actions conformance tests and independent review of the routing catalog, workflow dispatch guards, and exact revision checks.",
+  "lifecycle": "CONTRACTED"
+}
