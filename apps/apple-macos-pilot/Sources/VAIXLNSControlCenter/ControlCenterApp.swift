@@ -305,7 +305,7 @@ private struct IntegrationsView: View {
                                     Spacer()
                                     Text(integration.status)
                                         .font(.caption2.weight(.bold))
-                                        .foregroundStyle(integration.status == "NOT CONNECTED" ? .orange : .secondary)
+                                        .foregroundStyle(.secondary)
                                 }
                                 Text(integration.category)
                                     .font(.caption)
@@ -361,11 +361,13 @@ private struct AuthorityView: View {
                 }
 
                 if requests.isEmpty {
-                    ContentUnavailableView(
-                        "No requests in this session",
-                        systemImage: "tray",
-                        description: Text("A request can be recorded here, but it does not authorize or execute an operation.")
-                    )
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("No requests in this session", systemImage: "tray")
+                            .font(.headline)
+                        Text("A request can be recorded here, but it does not authorize or execute an operation.")
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 18)
                 } else {
                     ForEach(requests) { request in
                         GroupBox {
