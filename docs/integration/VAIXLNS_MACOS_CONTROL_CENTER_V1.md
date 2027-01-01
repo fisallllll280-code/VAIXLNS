@@ -13,6 +13,9 @@ Add a native SwiftUI control-center executable alongside the existing VAIXLNS Ap
 ## Included in this candidate
 
 - Native macOS SwiftUI application target: `VAIXLNSControlCenter`.
+- Read-only HTTP client for the existing loopback innovation server at `127.0.0.1:8765`, using only `GET /health` and `GET /v1/jobs`.
+- Live local queue visibility when the existing server is running; no job submission or mutation from the UI.
+- Packaging script that creates an unsigned `.app` development bundle and ZIP archive; signing and notarization are not performed.
 - Overview cards that distinguish demo state from live service state.
 - Integration inventory for Apple App Intents, Foundation Models, VAIXLNS Runtime, GitHub, and cloud services.
 - Authority view that separates a request from authorization and execution.
@@ -25,10 +28,10 @@ Add a native SwiftUI control-center executable alongside the existing VAIXLNS Ap
 
 This candidate does not:
 
-- Connect to a production VAIXLNS runtime or retrieve live project state.
+- Connect to a production VAIXLNS runtime or retrieve live project state. The only live connection in this candidate is the local innovation server's read-only health and job-list endpoints.
 - Authenticate to GitHub, Vercel, Supabase, or any other external service.
 - Store or request API keys, passwords, or private credentials.
-- Execute shell commands, repository writes, deployments, or external mutations.
+- Execute shell commands, repository writes, deployments, or external mutations. The app's local-server client is GET-only.
 - Grant permissions or treat a recorded request as approval.
 - Create canonical evidence, promote candidates, or change policy authority.
 - Claim that Apple Shortcuts, App Intents, or Foundation Models have been verified on a physical Mac.
@@ -42,11 +45,13 @@ Every future adapter must declare a bounded capability and scope. Read access, w
 1. **Source review:** confirm the app target and capability boundaries.
 2. **CI compile:** `swift build --product VAIXLNSControlCenter` on a macOS runner.
 3. **Package tests:** `swift test`.
-4. **App launch:** launch the built executable on a supported Mac.
-5. **System pathway:** test the App Intent through Shortcuts on a physical Mac.
-6. **Model pathway:** verify Foundation Models availability and inference on an eligible device.
-7. **Live integration:** connect a scoped VAIXLNS service adapter with authenticated, read-only test data.
-8. **Write-path verification:** add one narrowly scoped operation behind policy authorization, explicit confirmation, audit evidence, and rollback where applicable.
+4. **Bundle:** run `scripts/package-macos-control-center.sh` and inspect the unsigned `.app` bundle.
+5. **Local service:** run the existing innovation server on the same Mac and verify `GET /health` and `GET /v1/jobs` from the app.
+6. **App launch:** launch the unsigned development bundle on a supported Mac.
+7. **System pathway:** test the App Intent through Shortcuts on a physical Mac.
+8. **Model pathway:** verify Foundation Models availability and inference on an eligible device.
+9. **Live integration:** connect a scoped VAIXLNS service adapter with authenticated, read-only test data.
+10. **Write-path verification:** add one narrowly scoped operation behind policy authorization, explicit confirmation, audit evidence, and rollback where applicable.
 
 Passing CI proves compilation and automated tests only. It does not prove physical-device behavior, production connectivity, or authorization to execute operations.
 
