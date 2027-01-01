@@ -78,6 +78,12 @@ jobs:
       - name: Run test suite
         run: python -m unittest discover -s tests -v
 
+      - name: Validate repository task router CLI
+        shell: pwsh
+        run: |
+          ./scripts/vaixlns-task.ps1 -Action List
+          ./scripts/vaixlns-task.ps1 -Action Plan -TaskId TASK-ENGINEERING-ASSURANCE-001
+
       - name: Run deep-index agent execution preflight
         shell: bash
         run: |
