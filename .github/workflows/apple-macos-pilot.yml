@@ -10,6 +10,7 @@ on:
       - ".claude/contracts/VAIXLNS-MACOS-CONTROL-CENTER-001.json"
       - "scripts/package-macos-control-center.sh"
       - "docs/integration/VAIXLNS_APPLE_FOUNDATION_MODELS_VERIFICATION_V1.md"
+      - "docs/integration/VAIXLNS_MACOS_CONTROL_CENTER_V1.md"
       - ".github/workflows/apple-macos-pilot.yml"
   pull_request:
     paths:
@@ -27,7 +28,7 @@ permissions:
   contents: read
 
 jobs:
-  swift-test:
+  build-test-package:
     runs-on: macos-latest
     timeout-minutes: 10
     defaults:
