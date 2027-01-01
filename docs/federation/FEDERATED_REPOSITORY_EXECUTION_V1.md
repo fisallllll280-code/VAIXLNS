@@ -13,7 +13,7 @@ Turn the repository inventory into an executable verification plan. VAIXLNS rema
 
 Open the [Federated Repository Execution workflow](https://github.com/fisallllll280-code/VAIXLNS/actions/workflows/federated-repository-execution.yml) and choose **Run workflow** after this change is merged to `main`. It also runs on a weekly schedule and when its routing/verification files change on `main`.
 
-The workflow currently covers seven repository surfaces:
+The workflow currently covers eight repository surfaces:
 
 | Repository | Responsibility | Verification |
 |---|---|---|
