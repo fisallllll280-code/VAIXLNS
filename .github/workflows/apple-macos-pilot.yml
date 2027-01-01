@@ -7,6 +7,8 @@ on:
     paths:
       - "apps/apple-macos-pilot/**"
       - ".claude/contracts/VAIXLNS-APPLE-FOUNDATION-MODELS-VERIFY-001.json"
+      - ".claude/contracts/VAIXLNS-MACOS-CONTROL-CENTER-001.json"
+      - "scripts/package-macos-control-center.sh"
       - "docs/integration/VAIXLNS_APPLE_FOUNDATION_MODELS_VERIFICATION_V1.md"
       - ".github/workflows/apple-macos-pilot.yml"
   pull_request:
@@ -16,6 +18,8 @@ on:
       - "docs/integration/VAIXLNS_APPLE_FOUNDATION_MODELS_VERIFICATION_V1.md"
       - ".claude/contracts/VAIXLNS-APPLE-MACOS-PILOT-001.json"
       - ".claude/contracts/VAIXLNS-APPLE-FOUNDATION-MODELS-VERIFY-001.json"
+      - ".claude/contracts/VAIXLNS-MACOS-CONTROL-CENTER-001.json"
+      - "scripts/package-macos-control-center.sh"
       - ".github/workflows/apple-macos-pilot.yml"
   workflow_dispatch:
 
