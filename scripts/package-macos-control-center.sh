@@ -23,6 +23,7 @@ if [[ ! -x "$EXECUTABLE" ]]; then
 fi
 
 install -m 0755 "$EXECUTABLE" "$CONTENTS/MacOS/$APP_NAME"
+install -m 0644 "$REPO_ROOT/registry/repository-task-routing.v1.json" "$CONTENTS/Resources/repository-task-routing.v1.json"
 
 cat > "$CONTENTS/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
