@@ -4,20 +4,20 @@
 **State:** `IMPLEMENTED_CANDIDATE / CI_PENDING / DEVICE_NOT_VERIFIED`  
 **Parent:** VAIXLNS Global Engineering Discovery and Synthesis Fabric (GEDF)  
 **Control:** Existing Universal External Integration Gate; default deny  
-**Target:** macOS native Swift package, App Intents surface  
-**Scope:** One deterministic, read-only demo status action.
+**Target:** macOS native Swift package, App Intents, optional Foundation Models adapter  
+**Scope:** One deterministic read-only demo status action and a bounded, advisory language-model adapter.
 
-## 1. What is implemented
+## 1. Implemented components
 
-The pilot package is under `apps/apple-macos-pilot/`. It defines:
+The package is under `apps/apple-macos-pilot/`:
 
-- A typed `ProjectStatus` value.
-- A deterministic fixture explicitly marked `DEMO_FIXTURE`.
+- A typed `ProjectStatus` value and deterministic `DEMO_FIXTURE`.
 - One parameter-free `GetVAIXLNSProjectStatusIntent` App Intent.
-- Unit tests for stable output, read-only behavior, and non-live status.
-- A macOS GitHub Actions workflow that runs `swift test`.
+- An `AppleFoundationModelsAdapter` guarded by SDK/framework and macOS 26 availability.
+- Unit tests for stable output, read-only semantics, and explicit non-live evidence.
+- A macOS GitHub Actions workflow running `swift test`.
 
-This is a deliberately narrow first vertical slice. It does not connect to the live VAIXLNS repository, a backend, a user account, or an Apple Intelligence model.
+The model adapter only receives the fixed demo status fields. It has no tools, shell, repository, network, account, or execution access. Its generated prose is advisory and cannot become proof, policy, authorization, or executable instructions.
 
 ## 2. Runtime boundary
 
@@ -28,24 +28,27 @@ Shortcuts / supported macOS system surface
                  |
          ProjectStatus.demo
                  |
-      Fixed, non-sensitive summary
+        Optional Foundation Models
+                 |
+     Advisory description only (no tools)
 ```
 
 No model is allowed to authorize actions. No shell, repository write, network mutation, deployment, purchase, account change, or external communication capability is exposed. VAIXLNS policy and authority remain outside Apple and are not delegated to this intent.
 
-## 3. Why this first slice
+## 3. Foundation Models behavior
 
-A read-only App Intent is a small, testable way to establish native macOS integration without granting broad access. Once the contract and CI are stable, a separate task can assess Foundation Models behind an explicit provider adapter. That later task must validate current SDK availability, supported OS/device matrix, model availability, privacy/data flow, structured output, cancellation, and failure handling.
+The adapter checks `SystemLanguageModel.default.isAvailable` before creating a `LanguageModelSession`. If the model is unavailable, it fails closed with a typed availability error. Builds whose SDK does not expose FoundationModels compile a fallback adapter reporting unavailable.
 
-Apple's current developer documentation describes Foundation Models as supporting on-device and Private Cloud Compute model paths, structured generation, and tool calling. Availability is device- and OS-dependent; documentation alone is not runtime proof.
+The adapter uses only the static demo fixture. It does not use Private Cloud Compute, request entitlements, transmit repository/user data, or register model tools. Apple documents that model availability depends on device and region eligibility and recommends checking availability before use. The framework and runtime are only available on supported OS/device combinations.
 
 ## 4. Verification ladder
 
 | Level | Evidence | Current status |
 |---|---|---|
-| Source | Swift package and App Intent implementation present | Implemented in branch |
-| Unit | `swift test` | Pending CI result |
-| Build | macOS runner compilation | Pending CI result |
+| Source | Swift package, App Intent, gated Foundation Models adapter | Implemented in branch |
+| Unit | `swift test` | Pending CI |
+| Build | macOS runner compilation | Pending CI |
+| Model availability | Supported Mac and Apple Intelligence readiness | Not run |
 | System pathway | Shortcuts/App Intents exercised on target macOS | Not run |
 | Device | Supported physical Mac and OS verified | Not run |
 | Live integration | Authorized VAIXLNS source connected with bounded read-only scope | Not implemented |
@@ -70,13 +73,13 @@ After CI and independent review:
 
 1. Validate the App Intent through Shortcuts on a supported Mac.
 2. Capture OS, Xcode, SDK, and device evidence.
-3. Decide whether to add a Foundation Models adapter as a separate, contract-bound change.
+3. Test model availability and supported locales on the target Mac.
 4. Only then consider a read-only live status source, behind explicit authorization and the existing integration gate.
 
 ## 7. Explicit non-claims
 
 - No Apple partnership, endorsement, or certification.
-- No live Apple Intelligence or Foundation Models integration.
+- No live Apple Intelligence result has been validated on a device.
 - No live VAIXLNS backend/repository connection.
+- No use of Private Cloud Compute or private-cloud entitlements.
 - No signing, notarization, deployment, or App Store submission.
-- No device-level or production verification.
