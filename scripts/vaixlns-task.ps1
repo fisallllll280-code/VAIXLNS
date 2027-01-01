@@ -76,6 +76,17 @@ function Show-Plan {
             Write-Host "  Dispatch gate: HOLD — latest full verification failed." -ForegroundColor Red
         }
     }
+
+    if ($Task.execution_workflow) {
+        $Execution = $Task.execution_workflow
+        $WorkflowName = [System.IO.Path]::GetFileName([string]$Execution.workflow_file)
+        Write-Host ""
+        Write-Host ("AGGREGATED CI: {0}" -f $Execution.repository) -ForegroundColor Cyan
+        Write-Host ("  Workflow: {0} | Ref: {1}" -f $Execution.workflow_file, $Execution.ref)
+        Write-Host ("  Command: gh workflow run {0} --repo {1} --ref {2}" -f $WorkflowName, $Execution.repository, $Execution.ref) -ForegroundColor Green
+        Write-Host "  Runtime connection: NOT ESTABLISHED by CI."
+    }
+
     Write-Host ""
 }
 
@@ -107,6 +118,35 @@ if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
 & gh auth status
 if ($LASTEXITCODE -ne 0) {
     throw "GitHub CLI authentication is unavailable. No workflow was started."
+}
+
+if ($SelectedTask.execution_workflow) {
+    $Execution = $SelectedTask.execution_workflow
+    if (-not [bool]$Execution.dispatch_enabled) {
+        throw "Aggregated workflow dispatch is disabled in the routing catalog."
+    }
+    if ($Execution.workflow_file -notmatch "^\.github/workflows/[^/]+\.ya?ml$") {
+        throw "Invalid aggregated workflow path in routing catalog."
+    }
+    if ([string]::IsNullOrWhiteSpace([string]$Execution.repository) -or
+        [string]::IsNullOrWhiteSpace([string]$Execution.ref)) {
+        throw "Aggregated workflow repository/ref is missing."
+    }
+
+    $WorkflowName = [System.IO.Path]::GetFileName([string]$Execution.workflow_file)
+    Write-Host ("Checking central workflow: {0} / {1}" -f $Execution.repository, $WorkflowName) -ForegroundColor Cyan
+    & gh workflow view $WorkflowName --repo $Execution.repository
+    if ($LASTEXITCODE -ne 0) {
+        throw "Central workflow is not available on its default branch. Review and merge the federation workflow first."
+    }
+
+    Write-Host "Dispatching the single VAIXLNS federated verification workflow." -ForegroundColor Green
+    & gh workflow run $WorkflowName --repo $Execution.repository --ref $Execution.ref
+    if ($LASTEXITCODE -ne 0) {
+        throw "Central workflow dispatch failed. Confirm Actions: write permission."
+    }
+    Write-Host "Dispatch request accepted. Repository jobs and receipts will be reported by the workflow run."
+    exit 0
 }
 
 $Dispatched = 0
