@@ -70,6 +70,44 @@ jobs:
           python -m unittest discover -s tests -p "test_research_adapters.py" -v
           python -m pytest -q
 
+      - name: Write repository execution receipt
+        if: always()
+        env:
+          SOURCE_REPOSITORY: "fisallllll280-code/VAIXLNS-unified"
+          SOURCE_COMMIT: "a9f95305e33c9b1077a0d63313e02ce8f1241397"
+          JOB_STATUS: ${{ job.status }}
+          JOB_NAME: ${{ github.job }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/federation-receipt"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          receipt = {
+              "schema_version": "vaixlns.federation-receipt.v1",
+              "repository": os.environ["SOURCE_REPOSITORY"],
+              "source_commit": os.environ["SOURCE_COMMIT"],
+              "job": os.environ["JOB_NAME"],
+              "job_status": os.environ["JOB_STATUS"],
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_attempt": os.environ["RUN_ATTEMPT"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "recorded_at": datetime.now(timezone.utc).isoformat(),
+          }
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "federation-receipt", "receipt.json"), "w", encoding="utf-8") as stream:
+              json.dump(receipt, stream, ensure_ascii=False, sort_keys=True, indent=2)
+              stream.write("\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federation-receipt-unified
+          path: ${{ runner.temp }}/federation-receipt/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+
   core:
     name: VAIXLNS Core Boundary
     runs-on: ubuntu-latest
@@ -87,6 +125,44 @@ jobs:
       - name: Run external integration boundary tests
         working-directory: source
         run: python -m unittest discover -s tests -p 'test_external_integration_gate.py'
+
+      - name: Write repository execution receipt
+        if: always()
+        env:
+          SOURCE_REPOSITORY: "fisallllll280-code/vaixlns-core"
+          SOURCE_COMMIT: "430d5579369709a0ca3d7061fce6f390d02930df"
+          JOB_STATUS: ${{ job.status }}
+          JOB_NAME: ${{ github.job }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/federation-receipt"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          receipt = {
+              "schema_version": "vaixlns.federation-receipt.v1",
+              "repository": os.environ["SOURCE_REPOSITORY"],
+              "source_commit": os.environ["SOURCE_COMMIT"],
+              "job": os.environ["JOB_NAME"],
+              "job_status": os.environ["JOB_STATUS"],
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_attempt": os.environ["RUN_ATTEMPT"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "recorded_at": datetime.now(timezone.utc).isoformat(),
+          }
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "federation-receipt", "receipt.json"), "w", encoding="utf-8") as stream:
+              json.dump(receipt, stream, ensure_ascii=False, sort_keys=True, indent=2)
+              stream.write("\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federation-receipt-core
+          path: ${{ runner.temp }}/federation-receipt/receipt.json
+          if-no-files-found: error
+          retention-days: 7
 
   csd-kernel:
     name: CSD Kernel
@@ -109,6 +185,44 @@ jobs:
       - name: Run native test suite
         working-directory: source
         run: python -m pytest -q
+
+      - name: Write repository execution receipt
+        if: always()
+        env:
+          SOURCE_REPOSITORY: "fisallllll280-code/vaixlns-csd-kernel"
+          SOURCE_COMMIT: "4945a75300e62d93ce58f520972976d32b4019bd"
+          JOB_STATUS: ${{ job.status }}
+          JOB_NAME: ${{ github.job }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/federation-receipt"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          receipt = {
+              "schema_version": "vaixlns.federation-receipt.v1",
+              "repository": os.environ["SOURCE_REPOSITORY"],
+              "source_commit": os.environ["SOURCE_COMMIT"],
+              "job": os.environ["JOB_NAME"],
+              "job_status": os.environ["JOB_STATUS"],
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_attempt": os.environ["RUN_ATTEMPT"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "recorded_at": datetime.now(timezone.utc).isoformat(),
+          }
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "federation-receipt", "receipt.json"), "w", encoding="utf-8") as stream:
+              json.dump(receipt, stream, ensure_ascii=False, sort_keys=True, indent=2)
+              stream.write("\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federation-receipt-csd-kernel
+          path: ${{ runner.temp }}/federation-receipt/receipt.json
+          if-no-files-found: error
+          retention-days: 7
 
   vx-runtime:
     name: VX Runtime Conformance
@@ -151,6 +265,44 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+      - name: Write repository execution receipt
+        if: always()
+        env:
+          SOURCE_REPOSITORY: "fisallllll280-code/VX-runtime"
+          SOURCE_COMMIT: "eb4075a191016d0e6f91d3b6129ec5aa470717ae"
+          JOB_STATUS: ${{ job.status }}
+          JOB_NAME: ${{ github.job }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/federation-receipt"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          receipt = {
+              "schema_version": "vaixlns.federation-receipt.v1",
+              "repository": os.environ["SOURCE_REPOSITORY"],
+              "source_commit": os.environ["SOURCE_COMMIT"],
+              "job": os.environ["JOB_NAME"],
+              "job_status": os.environ["JOB_STATUS"],
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_attempt": os.environ["RUN_ATTEMPT"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "recorded_at": datetime.now(timezone.utc).isoformat(),
+          }
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "federation-receipt", "receipt.json"), "w", encoding="utf-8") as stream:
+              json.dump(receipt, stream, ensure_ascii=False, sort_keys=True, indent=2)
+              stream.write("\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federation-receipt-vx-runtime
+          path: ${{ runner.temp }}/federation-receipt/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+
   nexent:
     name: NEXENT Python and Rust
     runs-on: ubuntu-latest
@@ -178,6 +330,44 @@ jobs:
         working-directory: source
         run: cargo test --manifest-path rust/nexent-evidence/Cargo.toml
 
+      - name: Write repository execution receipt
+        if: always()
+        env:
+          SOURCE_REPOSITORY: "fisallllll280-code/NEXENT"
+          SOURCE_COMMIT: "517c0a5f6cc4a73cb0f4517d250019f46127b232"
+          JOB_STATUS: ${{ job.status }}
+          JOB_NAME: ${{ github.job }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/federation-receipt"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          receipt = {
+              "schema_version": "vaixlns.federation-receipt.v1",
+              "repository": os.environ["SOURCE_REPOSITORY"],
+              "source_commit": os.environ["SOURCE_COMMIT"],
+              "job": os.environ["JOB_NAME"],
+              "job_status": os.environ["JOB_STATUS"],
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_attempt": os.environ["RUN_ATTEMPT"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "recorded_at": datetime.now(timezone.utc).isoformat(),
+          }
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "federation-receipt", "receipt.json"), "w", encoding="utf-8") as stream:
+              json.dump(receipt, stream, ensure_ascii=False, sort_keys=True, indent=2)
+              stream.write("\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federation-receipt-nexent
+          path: ${{ runner.temp }}/federation-receipt/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+
   nexent-vx:
     name: NEXENT and VX Composition Candidate
     runs-on: ubuntu-latest
@@ -198,6 +388,44 @@ jobs:
       - name: Run composition candidate tests
         working-directory: source
         run: python -m pytest -q tests
+
+      - name: Write repository execution receipt
+        if: always()
+        env:
+          SOURCE_REPOSITORY: "fisallllll280-code/vaixlns-nexent-vx"
+          SOURCE_COMMIT: "b2a84ebac07430a349cf343286ae4a84a52e381c"
+          JOB_STATUS: ${{ job.status }}
+          JOB_NAME: ${{ github.job }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/federation-receipt"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          receipt = {
+              "schema_version": "vaixlns.federation-receipt.v1",
+              "repository": os.environ["SOURCE_REPOSITORY"],
+              "source_commit": os.environ["SOURCE_COMMIT"],
+              "job": os.environ["JOB_NAME"],
+              "job_status": os.environ["JOB_STATUS"],
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_attempt": os.environ["RUN_ATTEMPT"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "recorded_at": datetime.now(timezone.utc).isoformat(),
+          }
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "federation-receipt", "receipt.json"), "w", encoding="utf-8") as stream:
+              json.dump(receipt, stream, ensure_ascii=False, sort_keys=True, indent=2)
+              stream.write("\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federation-receipt-nexent-vx
+          path: ${{ runner.temp }}/federation-receipt/receipt.json
+          if-no-files-found: error
+          retention-days: 7
 
   naxlns:
     name: NAXLNS Repository Analysis
@@ -233,6 +461,44 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+      - name: Write repository execution receipt
+        if: always()
+        env:
+          SOURCE_REPOSITORY: "fisallllll280-code/NAXLNS"
+          SOURCE_COMMIT: "65d4d8d81aa6fc76848a0690346e8eec46f8cc1d"
+          JOB_STATUS: ${{ job.status }}
+          JOB_NAME: ${{ github.job }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/federation-receipt"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          receipt = {
+              "schema_version": "vaixlns.federation-receipt.v1",
+              "repository": os.environ["SOURCE_REPOSITORY"],
+              "source_commit": os.environ["SOURCE_COMMIT"],
+              "job": os.environ["JOB_NAME"],
+              "job_status": os.environ["JOB_STATUS"],
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_attempt": os.environ["RUN_ATTEMPT"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "recorded_at": datetime.now(timezone.utc).isoformat(),
+          }
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "federation-receipt", "receipt.json"), "w", encoding="utf-8") as stream:
+              json.dump(receipt, stream, ensure_ascii=False, sort_keys=True, indent=2)
+              stream.write("\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federation-receipt-naxlns
+          path: ${{ runner.temp }}/federation-receipt/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+
   agents-fabric:
     name: VX Agents Fabric
     runs-on: ubuntu-latest
@@ -253,12 +519,89 @@ jobs:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
 
+      - name: Write repository execution receipt
+        if: always()
+        env:
+          SOURCE_REPOSITORY: "fisallllll280-code/vx-agents-fabric"
+          SOURCE_COMMIT: "f0b3374a4245a8d128afc4bf05303c27b59c23fb"
+          JOB_STATUS: ${{ job.status }}
+          JOB_NAME: ${{ github.job }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/federation-receipt"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          receipt = {
+              "schema_version": "vaixlns.federation-receipt.v1",
+              "repository": os.environ["SOURCE_REPOSITORY"],
+              "source_commit": os.environ["SOURCE_COMMIT"],
+              "job": os.environ["JOB_NAME"],
+              "job_status": os.environ["JOB_STATUS"],
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_attempt": os.environ["RUN_ATTEMPT"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "recorded_at": datetime.now(timezone.utc).isoformat(),
+          }
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "federation-receipt", "receipt.json"), "w", encoding="utf-8") as stream:
+              json.dump(receipt, stream, ensure_ascii=False, sort_keys=True, indent=2)
+              stream.write("\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federation-receipt-agents-fabric
+          path: ${{ runner.temp }}/federation-receipt/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+
   federation-summary:
     name: Federation Verification Summary
     if: always()
     needs: [unified, core, csd-kernel, vx-runtime, nexent, nexent-vx, naxlns, agents-fabric]
     runs-on: ubuntu-latest
     steps:
+      - name: Download repository receipts
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: federation-receipt-*
+          path: ${{ runner.temp }}/federation-receipts
+          merge-multiple: false
+      - name: Assemble combined evidence receipt
+        if: always()
+        env:
+          RECEIPT_ROOT: ${{ runner.temp }}/federation-receipts
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RECEIPT_ROOT"])
+          records = []
+          for path in sorted(root.rglob("receipt.json")):
+              records.append(json.loads(path.read_text(encoding="utf-8")))
+          payload = {
+              "schema_version": "vaixlns.federated-run-evidence.v1",
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "repository_receipts": records,
+              "receipt_count": len(records),
+          }
+          out = Path(os.environ["RUNNER_TEMP"]) / "federated-run-evidence.json"
+          out.write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\\n", encoding="utf-8")
+          print(f"assembled_receipts={len(records)}")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vaixlns-federated-run-evidence
+          path: ${{ runner.temp }}/federated-run-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
       - name: Publish repository-by-repository result
         env:
           UNIFIED: ${{ needs.unified.result }}
