@@ -176,6 +176,27 @@ jobs:
         working-directory: source
         run: cargo test --manifest-path rust/nexent-evidence/Cargo.toml
 
+  nexent-vx:
+    name: NEXENT and VX Composition Candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: fisallllll280-code/vaixlns-nexent-vx
+          ref: b2a84ebac07430a349cf343286ae4a84a52e381c
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install candidate package
+        working-directory: source
+        run: python -m pip install -e . pytest
+      - name: Run composition candidate tests
+        working-directory: source
+        run: python -m pytest -q tests
+
   naxlns:
     name: NAXLNS Repository Analysis
     runs-on: ubuntu-latest
@@ -233,7 +254,7 @@ jobs:
   federation-summary:
     name: Federation Verification Summary
     if: always()
-    needs: [unified, core, csd-kernel, vx-runtime, nexent, naxlns, agents-fabric]
+    needs: [unified, core, csd-kernel, vx-runtime, nexent, nexent-vx, naxlns, agents-fabric]
     runs-on: ubuntu-latest
     steps:
       - name: Publish repository-by-repository result
@@ -243,6 +264,7 @@ jobs:
           CSD: ${{ needs.csd-kernel.result }}
           VX_RUNTIME: ${{ needs.vx-runtime.result }}
           NEXENT: ${{ needs.nexent.result }}
+          NEXENT_VX: ${{ needs.nexent-vx.result }}
           NAXLNS: ${{ needs.naxlns.result }}
           AGENTS: ${{ needs.agents-fabric.result }}
         run: |
@@ -255,6 +277,7 @@ jobs:
             echo "| vaixlns-csd-kernel | $CSD |"
             echo "| VX-runtime | $VX_RUNTIME |"
             echo "| NEXENT | $NEXENT |"
+            echo "| vaixlns-nexent-vx | $NEXENT_VX |"
             echo "| NAXLNS | $NAXLNS |"
             echo "| vx-agents-fabric | $AGENTS |"
             echo
@@ -265,5 +288,6 @@ jobs:
           test "$CSD" = success
           test "$VX_RUNTIME" = success
           test "$NEXENT" = success
+          test "$NEXENT_VX" = success
           test "$NAXLNS" = success
           test "$AGENTS" = success
