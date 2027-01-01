@@ -1,234 +1,161 @@
 {
   "schema_version": "1.0.0",
-  "record_id": "VAIXLNS.FEDERATED_TASK_ROUTING.V1",
-  "classification": "NON_CANONICAL_ROUTING_CONTRACT",
+  "record_id": "VAIXLNS.FEDERATED_TASK_EXECUTION_CROSSWALK.V1",
+  "classification": "SUPPLEMENTAL_EXECUTION_CROSSWALK",
   "owner": "VAIXLNS",
-  "principles": {
-    "single_router": "VAIXLNS",
-    "repository_ownership": "Each repository owns its source, native tests, and local runtime.",
-    "no_direct_imports": true,
+  "extends": "registry/repository-task-routing.v1.json",
+  "execution_manifest": "registry/federation/federated-repository-execution.v1.json",
+  "policy": {
+    "single_task_catalog": true,
+    "task_definition_authority": "registry/repository-task-routing.v1.json",
+    "repository_pin_and_native_test_authority": "registry/federation/federated-repository-execution.v1.json",
+    "no_duplicate_task_definitions": true,
+    "no_direct_cross_repository_imports": true,
     "no_identity_inference": true,
-    "no_authority_inheritance": true,
-    "missing_route": "HOLD",
-    "unverified_identity": "Standalone verification allowed; cross-system activation denied.",
-    "execution_default": "PLAN_AND_VERIFY",
-    "production_mutations": "Require separate reviewed capability, explicit authorization, and evidence."
+    "missing_evidence": "HOLD",
+    "ci_success_is_not_runtime_readiness": true,
+    "production_authority": "DENY_BY_DEFAULT"
   },
-  "task_envelope": {
-    "required_fields": [
+  "task_bindings": [
+    {
+      "task_id": "TASK-REPOSITORY-INTAKE-001",
+      "stages": [
+        "G0_PIN_INVENTORY",
+        "G1_RESOLVE_IDENTITY"
+      ],
+      "lane_ids": [
+        "VAIXLNS-UNIFIED",
+        "NEXENT",
+        "NAXLNS",
+        "VX-RUNTIME"
+      ],
+      "mode": "READ_ONLY"
+    },
+    {
+      "task_id": "TASK-CAPABILITY-DISCOVERY-001",
+      "stages": [
+        "DISCOVER",
+        "DESIGN"
+      ],
+      "lane_ids": [
+        "NEXENT",
+        "VAIXLNS-UNIFIED",
+        "NEXENT-VX-COMPOSITION"
+      ],
+      "mode": "PROPOSAL_ONLY"
+    },
+    {
+      "task_id": "TASK-ENGINEERING-ASSURANCE-001",
+      "stages": [
+        "COMPILE",
+        "TEST",
+        "VERIFY"
+      ],
+      "lane_ids": [
+        "VAIXLNS-CORE",
+        "CSD-KERNEL",
+        "VX-RUNTIME",
+        "NAXLNS"
+      ],
+      "mode": "CI_ONLY"
+    },
+    {
+      "task_id": "TASK-GOVERNED-EXECUTION-001",
+      "stages": [
+        "SANDBOX_EXECUTION",
+        "REPLAY",
+        "RECOVERY"
+      ],
+      "lane_ids": [
+        "VX-RUNTIME",
+        "VAIXLNS-UNIFIED"
+      ],
+      "mode": "PLAN_ONLY_UNTIL_RUNTIME_GATE"
+    },
+    {
+      "task_id": "TASK-AGENT-FABRIC-001",
+      "stages": [
+        "DECOMPOSE",
+        "SPECIALIST_REVIEW"
+      ],
+      "lane_ids": [
+        "VX-AGENTS-FABRIC",
+        "NEXENT-VX-COMPOSITION"
+      ],
+      "mode": "CANDIDATE_EVALUATION_ONLY"
+    },
+    {
+      "task_id": "TASK-FEDERATED-INTEGRATION-001",
+      "stages": [
+        "CONTRACT_VALIDATE",
+        "NEGATIVE_TEST",
+        "RECONCILE"
+      ],
+      "lane_ids": [
+        "VAIXLNS-UNIFIED",
+        "VX-RUNTIME",
+        "NEXENT",
+        "NAXLNS",
+        "NEXENT-VX-COMPOSITION"
+      ],
+      "mode": "CONTRACT_AND_TEST_ONLY"
+    },
+    {
+      "task_id": "TASK-FEDERATED-REPOSITORY-VERIFICATION-001",
+      "stages": [
+        "RUN_EIGHT_ISOLATED_CI_LANES",
+        "COLLECT_EIGHT_RECEIPTS",
+        "ASSEMBLE_RUN_EVIDENCE"
+      ],
+      "lane_ids": [
+        "VAIXLNS-UNIFIED",
+        "VAIXLNS-CORE",
+        "CSD-KERNEL",
+        "VX-RUNTIME",
+        "NEXENT",
+        "NEXENT-VX-COMPOSITION",
+        "NAXLNS",
+        "VX-AGENTS-FABRIC"
+      ],
+      "mode": "CI_ONLY",
+      "dispatch_owner": "fisallllll280-code/VAIXLNS",
+      "workflow_file": ".github/workflows/federated-repository-execution.yml"
+    }
+  ],
+  "pipeline_order": [
+    "G0_PIN_INVENTORY",
+    "G1_RESOLVE_IDENTITY",
+    "DISCOVER",
+    "DESIGN",
+    "COMPILE",
+    "TEST",
+    "VERIFY",
+    "SANDBOX_EXECUTION",
+    "REPLAY",
+    "COLLECT_EVIDENCE",
+    "RECONCILE",
+    "VAIXLNS_ADMISSION"
+  ],
+  "handoff_contract": {
+    "required": [
       "task_id",
-      "task_type",
       "source_repository",
       "target_repository",
       "target_ref",
       "input_artifact_refs",
-      "required_capabilities",
       "constraints",
       "expected_output",
-      "evidence_requirements",
+      "evidence_refs",
       "authority_scope",
       "expiry"
     ],
-    "output_fields": [
-      "task_id",
-      "repository",
-      "commit_sha",
-      "run_url",
-      "status",
-      "output_artifact_refs",
-      "test_summary",
-      "evidence_digest",
-      "limitations"
-    ]
-  },
-  "routes": [
-    {
-      "task_type": "discover_research_capabilities",
-      "owner": "NEXENT",
-      "repository": "fisallllll280-code/NEXENT",
-      "mode": "isolated_research_and_tests",
-      "inputs": [
-        "task brief",
-        "approved public sources"
-      ],
-      "outputs": [
-        "research findings",
-        "candidate architectures",
-        "source references"
-      ],
-      "next": [
-        "audit_repository_or_claims"
-      ],
-      "identity_gate": "NEXNET mapping remains unverified; do not claim equivalence."
-    },
-    {
-      "task_type": "audit_repository_or_claims",
-      "owner": "NAXLNS",
-      "repository": "fisallllll280-code/NAXLNS",
-      "mode": "static_analysis_and_conformance",
-      "inputs": [
-        "repository snapshot",
-        "source references",
-        "candidate claims"
-      ],
-      "outputs": [
-        "repository analysis JSON",
-        "test results",
-        "unknowns and gaps"
-      ],
-      "next": [
-        "design_candidate"
-      ],
-      "identity_gate": "VLNS mapping remains unverified; do not activate VLNS edge."
-    },
-    {
-      "task_type": "design_and_assemble_candidate",
-      "owner": "VAIXLNS-unified",
-      "repository": "fisallllll280-code/VAIXLNS-unified",
-      "mode": "isolated_candidate_build",
-      "inputs": [
-        "task brief",
-        "research outputs",
-        "audit outputs",
-        "approved contracts"
-      ],
-      "outputs": [
-        "candidate service/API",
-        "unit and integration test evidence"
-      ],
-      "next": [
-        "governed_execution_test"
-      ]
-    },
-    {
-      "task_type": "governed_execution_test",
-      "owner": "VX-runtime",
-      "repository": "fisallllll280-code/VX-runtime",
-      "mode": "sandboxed_deterministic_execution",
-      "inputs": [
-        "approved candidate artifact",
-        "capability policy",
-        "test fixture"
-      ],
-      "outputs": [
-        "execution receipt",
-        "ledger/replay result",
-        "negative-test results"
-      ],
-      "next": [
-        "specialized_verification"
-      ]
-    },
-    {
-      "task_type": "specialized_kernel_verification",
-      "owner": "vaixlns-csd-kernel",
-      "repository": "fisallllll280-code/vaixlns-csd-kernel",
-      "mode": "isolated_kernel_tests",
-      "inputs": [
-        "pinned source",
-        "kernel contracts",
-        "fixtures"
-      ],
-      "outputs": [
-        "kernel test evidence",
-        "conformance findings"
-      ],
-      "next": [
-        "control_plane_reconciliation"
-      ]
-    },
-    {
-      "task_type": "agent_task_decomposition_and_review",
-      "owner": "vx-agents-fabric",
-      "repository": "fisallllll280-code/vx-agents-fabric",
-      "mode": "specialist_agent_tests_and_review",
-      "inputs": [
-        "task envelope",
-        "bounded specialist assignments"
-      ],
-      "outputs": [
-        "role-scoped findings",
-        "review results"
-      ],
-      "next": [
-        "control_plane_reconciliation"
-      ]
-    },
-    {
-      "task_type": "core_boundary_validation",
-      "owner": "vaixlns-core",
-      "repository": "fisallllll280-code/vaixlns-core",
-      "mode": "boundary_tests_only",
-      "inputs": [
-        "external integration contract",
-        "negative test cases"
-      ],
-      "outputs": [
-        "boundary test results"
-      ],
-      "next": [
-        "control_plane_reconciliation"
-      ],
-      "admission_note": "Conflict review remains open; do not treat as canonical core implementation."
-    },
-    {
-      "task_type": "reconcile_and_admit",
-      "owner": "VAIXLNS",
-      "repository": "fisallllll280-code/VAIXLNS",
-      "mode": "evidence_reconciliation_and_authority_gate",
-      "inputs": [
-        "pinned refs",
-        "CI results",
-        "artifact digests",
-        "test and replay receipts"
-      ],
-      "outputs": [
-        "ADMIT",
-        "REJECT",
-        "HOLD",
-        "RETURN_FOR_RESEARCH"
-      ],
-      "next": [],
-      "authority_note": "Only VAIXLNS governance can admit an integration; repository CI success is necessary evidence, never sufficient authority."
-    },
-    {
-      "task_type": "validate_nexent_vx_composition_candidate",
-      "owner": "vaixlns-nexent-vx",
-      "repository": "fisallllll280-code/vaixlns-nexent-vx",
-      "mode": "isolated_experimental_candidate_tests",
-      "inputs": [
-        "pinned candidate source",
-        "candidate-local fixtures"
-      ],
-      "outputs": [
-        "composition candidate test evidence"
-      ],
-      "next": [
-        "control_plane_reconciliation"
-      ],
-      "identity_gate": "Composition and live runtime identity remain unverified; test success does not enable NEXENT/VX runtime edge."
-    }
-  ],
-  "pipeline_order": [
-    "discover_research_capabilities",
-    "audit_repository_or_claims",
-    "design_and_assemble_candidate",
-    "validate_nexent_vx_composition_candidate",
-    "governed_execution_test",
-    "specialized_kernel_verification",
-    "agent_task_decomposition_and_review",
-    "core_boundary_validation",
-    "reconcile_and_admit"
-  ],
-  "transport": {
-    "current": "GitHub pinned commits, isolated Actions jobs, workflow summaries, and short-lived CI artifacts.",
-    "prohibited": "Implicit shared filesystem, direct cross-repository imports, shared credentials, unreviewed remote execution.",
-    "future_gate": "Versioned adapter contract + identity proof + schema validation + negative tests + bounded capability + durable receipt + independent replay."
+    "transport": "Pinned repository SHAs, GitHub Actions run URLs, and short-lived receipt artifacts.",
+    "future_runtime_gate": "Versioned adapter contract, verified identity, bounded capabilities, negative tests, durable receipt, independent replay, and separate VAIXLNS admission."
   },
   "lifecycle": {
-    "current": "ROUTED_FOR_ISOLATED_VERIFICATION",
-    "integration": "SPECIFIED_NOT_CONNECTED",
-    "production": "NOT_AUTHORIZED",
+    "routing": "DELEGATED_TO_EXISTING_REPOSITORY_TASK_ROUTING_CATALOG",
+    "verification": "IMPLEMENTED_CANDIDATE",
+    "runtime_interconnection": "SPECIFIED_NOT_CONNECTED",
     "canonical": "NOT_CANONICAL"
   }
 }
