@@ -15,7 +15,7 @@ Open the [Federated Repository Execution workflow](https://github.com/fisallllll
 
 **Single-command trigger after the PR is reviewed and merged:**
 
-- Windows PowerShell: `./scripts/run-federation-verification.ps1`
+- Windows PowerShell: `.\scripts\run-federation-verification.ps1`
 - macOS/Linux: `bash scripts/run-federation-verification.sh`
 
 Both scripts use the locally authenticated GitHub CLI; they do not embed or print tokens. The GitHub account needs permission to dispatch Actions workflows. The NAXLNS read-only Actions secret is still a separate prerequisite.
