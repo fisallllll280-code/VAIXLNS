@@ -10,6 +10,8 @@ on:
       - "registry/federation/federated-repository-execution.v1.json"
       - "registry/federation/federated-task-routing.v1.json"
       - "docs/federation/FEDERATED_REPOSITORY_EXECUTION_V1.md"
+      - "scripts/run-federation-verification.ps1"
+      - "scripts/run-federation-verification.sh"
       - ".github/workflows/federated-repository-execution.yml"
   push:
     branches: ["main"]
