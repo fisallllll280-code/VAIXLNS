@@ -195,5 +195,436 @@
     "required": "All seven isolated jobs pass at their pinned commit SHAs; run links and commit SHAs are retained in the workflow summary.",
     "failed": "Keep the repository in HOLD and record exact failing job/step. Never infer admission from another repository's success.",
     "next_gate": "Design and test versioned contracts/adapters between repositories; identity and authority remain separately reviewed."
-  }
+  },
+  "inventory_basis": {
+    "source": "registry/federation/connected-repository-snapshot.2026-10-09.v1.json",
+    "snapshot_date": "2026-10-09",
+    "total_repositories": 51,
+    "control_plane_repository": "fisallllll280-code/VAIXLNS",
+    "selected_for_isolated_ci": 8,
+    "deferred_or_reference_only": 42,
+    "warning": "Snapshot is historical; refresh repository refs and visibility before expanding execution coverage."
+  },
+  "deferred_repositories": [
+    {
+      "repository": "fisallllll280-code/y",
+      "visibility": "public",
+      "classification": "PLACEHOLDER_README_CONTENT_CLUSTER_B",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/--",
+      "visibility": "public",
+      "classification": "UNCLASSIFIED_REPOSITORY",
+      "system_hint": "UNRESOLVED",
+      "review_state": "CONTENT_AND_LINEAGE_REVIEW_REQUIRED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/Repository-name",
+      "visibility": "private",
+      "classification": "OPERATING_MODEL_CANDIDATE",
+      "system_hint": "VAIXLNS?",
+      "review_state": "HISTORICAL_OR_CANONICAL_LINK_REVIEW",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "PRIVATE_SOURCE_AUDIT_AND_RECOVERY_REQUIRED",
+      "next_action": "Inspect full source and tests; classify capabilities and permissions; add isolated native CI only after audit."
+    },
+    {
+      "repository": "fisallllll280-code/TRMDL-PRECISION-MAX-TRMDL-NO-LATENCY-TRMDL-NO-PROMPTS-TRMDL-AUTO-EXECUTE",
+      "visibility": "private",
+      "classification": "UNCLASSIFIED_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/glowing-doodle",
+      "visibility": "private",
+      "classification": "PLACEHOLDER_README_CONTENT_CLUSTER_B",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/verbose-engine",
+      "visibility": "public",
+      "classification": "DUPLICATE_README_CONTENT_CLUSTER_A",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/copilot-sdk",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/whisper",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/datasets",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/desktop",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/fictional-octo-spoon",
+      "visibility": "private",
+      "classification": "DUPLICATE_README_CONTENT_CLUSTER_A",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/react-native-website",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/starter-workflows",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/VAIXLNS-Naming-Constitution-v1.0",
+      "visibility": "private",
+      "classification": "NAMING_CONSTITUTION_SUPPORT",
+      "system_hint": "VAIXLNS",
+      "review_state": "SUPPORT_ARTIFACT",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "REFERENCE_ARTIFACT_NOT_RUNTIME",
+      "next_action": "Consume as documentation/contract evidence after validation; do not run as an application."
+    },
+    {
+      "repository": "fisallllll280-code/VAIXLNS-",
+      "visibility": "private",
+      "classification": "HISTORICAL_VARIANT",
+      "system_hint": "VAIXLNS",
+      "review_state": "QUARANTINED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "HISTORICAL_OR_INCOMPLETE_RECOVERY",
+      "next_action": "Preserve as history; recover and reconcile source before treating as an executable module."
+    },
+    {
+      "repository": "fisallllll280-code/tools-vaixlns-meta-core-v0.3.ts",
+      "visibility": "private",
+      "classification": "META_CORE_TOOLING_ARTIFACT",
+      "system_hint": "VAIXLNS",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "REFERENCE_ARTIFACT_NOT_RUNTIME",
+      "next_action": "Consume as documentation/contract evidence after validation; do not run as an application."
+    },
+    {
+      "repository": "fisallllll280-code/pylance-release",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/fisallll280-gmail.com",
+      "visibility": "private",
+      "classification": "MINIMAL_OR_UNCLASSIFIED",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/src-main.rs",
+      "visibility": "private",
+      "classification": "MINIMAL_OR_UNCLASSIFIED",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/stunning-chainsaw",
+      "visibility": "private",
+      "classification": "PLACEHOLDER_README_CONTENT_CLUSTER_B",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/legendary-octo-fiesta",
+      "visibility": "private",
+      "classification": "MINIMAL_OR_UNCLASSIFIED",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/fluffy-chainsaw",
+      "visibility": "private",
+      "classification": "DUPLICATE_README_CONTENT_CLUSTER_A",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/fuzzy-octo-winner",
+      "visibility": "private",
+      "classification": "PLACEHOLDER_README_CONTENT_CLUSTER_B",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/-",
+      "visibility": "public",
+      "classification": "UNCLASSIFIED_REPOSITORY",
+      "system_hint": "UNRESOLVED",
+      "review_state": "CONTENT_AND_LINEAGE_REVIEW_REQUIRED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/redesigned-invention",
+      "visibility": "private",
+      "classification": "SPECIFICATION_ARCHIVE_CANDIDATE",
+      "system_hint": "VAIXLNS?",
+      "review_state": "HISTORICAL_LINEAGE_REVIEW",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "HISTORICAL_OR_INCOMPLETE_RECOVERY",
+      "next_action": "Preserve as history; recover and reconcile source before treating as an executable module."
+    },
+    {
+      "repository": "fisallllll280-code/New-Action",
+      "visibility": "private",
+      "classification": "UNCLASSIFIED_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/friendly-engine",
+      "visibility": "public",
+      "classification": "DUPLICATE_README_CONTENT_CLUSTER_A",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/Pumpkin",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/reimagined-garbanzo",
+      "visibility": "private",
+      "classification": "DUPLICATE_README_CONTENT_CLUSTER_A",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/VX_EXECUTION_BUILD_CONTRACT_V0_1.yaml",
+      "visibility": "private",
+      "classification": "EXECUTION_CONTRACT_ARTIFACT",
+      "system_hint": "VX",
+      "review_state": "SPECIFIED_ARTIFACT",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "REFERENCE_ARTIFACT_NOT_RUNTIME",
+      "next_action": "Consume as documentation/contract evidence after validation; do not run as an application."
+    },
+    {
+      "repository": "fisallllll280-code/VX50_COMPLETE_BUILD",
+      "visibility": "private",
+      "classification": "HISTORICAL_BUILD_SURFACE",
+      "system_hint": "VX",
+      "review_state": "INCOMPLETE",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "HISTORICAL_OR_INCOMPLETE_RECOVERY",
+      "next_action": "Preserve as history; recover and reconcile source before treating as an executable module."
+    },
+    {
+      "repository": "fisallllll280-code/VAIXLNS-Intent-to-Reality",
+      "visibility": "private",
+      "classification": "INTENT_TO_REALITY_PIPELINE",
+      "system_hint": "VAIXLNS",
+      "review_state": "INCOMPLETE_RECOVERY",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "PRIVATE_SOURCE_AUDIT_AND_RECOVERY_REQUIRED",
+      "next_action": "Inspect full source and tests; classify capabilities and permissions; add isolated native CI only after audit."
+    },
+    {
+      "repository": "fisallllll280-code/VAIXLNS_OPERATIONAL_ASSURANCE.md",
+      "visibility": "private",
+      "classification": "OPERATIONAL_ASSURANCE_ARTIFACT",
+      "system_hint": "VAIXLNS",
+      "review_state": "ASSURANCE_ARTIFACT",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "REFERENCE_ARTIFACT_NOT_RUNTIME",
+      "next_action": "Consume as documentation/contract evidence after validation; do not run as an application."
+    },
+    {
+      "repository": "fisallllll280-code/tunnel-client",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/NATIONAL-",
+      "visibility": "private",
+      "classification": "DUPLICATE_README_CONTENT_CLUSTER_A",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/joke-generator",
+      "visibility": "private",
+      "classification": "DEMO_OR_SAMPLE_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEMO_SANDBOX_ONLY_PENDING_REVIEW",
+      "next_action": "Confirm demo purpose and isolation; never treat as production capability."
+    },
+    {
+      "repository": "fisallllll280-code/learn",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/vscode-docs",
+      "visibility": "public",
+      "classification": "UPSTREAM_OR_TOOLING_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "LICENSE_AND_ROLE_REVIEW",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEFERRED_LICENSE_AND_ROLE_REVIEW",
+      "next_action": "Verify upstream ownership, license, exact component role, version pin, and integration boundary before consuming as a dependency."
+    },
+    {
+      "repository": "fisallllll280-code/-VAIXLNS",
+      "visibility": "private",
+      "classification": "PLACEHOLDER_README_CONTENT_CLUSTER_B",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "README_SAMPLED",
+      "execution_disposition": "QUARANTINE_PENDING_CONTENT_AND_LINEAGE_AUDIT",
+      "next_action": "Do not execute or integrate until repository content, source lineage, duplication, and purpose are verified."
+    },
+    {
+      "repository": "fisallllll280-code/weather-dashboard",
+      "visibility": "public",
+      "classification": "DEMO_OR_SAMPLE_CANDIDATE",
+      "system_hint": "UNKNOWN",
+      "review_state": "REVIEW_REQUIRED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "DEMO_SANDBOX_ONLY_PENDING_REVIEW",
+      "next_action": "Confirm demo purpose and isolation; never treat as production capability."
+    },
+    {
+      "repository": "fisallllll280-code/vx-financial-kernel",
+      "visibility": "private",
+      "classification": "FINANCIAL_DOMAIN_CANDIDATE",
+      "system_hint": "VX",
+      "review_state": "IMPLEMENTATION_UNVERIFIED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "PRIVATE_SOURCE_AUDIT_AND_RECOVERY_REQUIRED",
+      "next_action": "Inspect full source and tests; classify capabilities and permissions; add isolated native CI only after audit."
+    },
+    {
+      "repository": "fisallllll280-code/vx-agents-system",
+      "visibility": "public",
+      "classification": "AGENT_SYSTEM_CANDIDATE",
+      "system_hint": "VX",
+      "review_state": "IMPLEMENTATION_UNVERIFIED",
+      "content_audit_state": "NOT_SAMPLED_IN_THIS_PASS",
+      "execution_disposition": "IMPLEMENTATION_AUDIT_REQUIRED",
+      "next_action": "Inspect full source and tests; classify capabilities and permissions; add isolated native CI only after audit."
+    }
+  ]
 }
