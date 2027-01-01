@@ -25,7 +25,8 @@
       "job",
       "test_commands",
       "conclusion",
-      "artifact_or_log_reference"
+      "artifact_or_log_reference",
+      "candidate_identity_state"
     ],
     "failure_policy": "A failed or unavailable repository remains HOLD; other isolated verification jobs continue.",
     "integration_policy": "No direct imports or runtime calls across repositories. Interoperation requires a separately admitted adapter contract, schema, negative tests, identity proof, and replayable receipt."
@@ -141,6 +142,20 @@
       "python": "3.12",
       "commands": [
         "PYTHONPATH=src python -m unittest discover -s tests -v"
+      ]
+    },
+    {
+      "id": "NEXENT-VX-COMPOSITION",
+      "repository": "fisallllll280-code/vaixlns-nexent-vx",
+      "ref": "b2a84ebac07430a349cf343286ae4a84a52e381c",
+      "role": "experimental NEXENT + VX composition candidate",
+      "task": "Run the repository's native Python package and full tests independently; this is a candidate validation, not an admitted runtime connection.",
+      "identity_state": "IDENTITY_AND_RUNTIME_UNVERIFIED",
+      "admission": "EXPERIMENTAL_VERIFICATION_ONLY",
+      "python": "3.11",
+      "commands": [
+        "python -m pip install -e . pytest",
+        "python -m pytest -q tests"
       ]
     }
   ],
