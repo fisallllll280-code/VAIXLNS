@@ -2,7 +2,7 @@
 
 **Status:** IMPLEMENTED_CANDIDATE  
 **Verification:** CI_BUILD_PENDING  
-**Runtime integration:** NOT_CONNECTED  
+**Runtime integration:** LOCAL_READ_ONLY_ADAPTER_IMPLEMENTED / SERVICE_NOT_VERIFIED  
 **Device verification:** NOT_VERIFIED  
 **Canonical status:** NOT_CANONICAL
 
@@ -22,7 +22,7 @@ Add a native SwiftUI control-center executable alongside the existing VAIXLNS Ap
 - Session-only approval request capture. Requests are held in application memory and are not transmitted or persisted.
 - Evidence view backed only by the deterministic `ProjectStatus.demo` fixture.
 - Configuration view that explicitly reports unconfigured endpoints and providers.
-- CI compiles the executable product and runs the package test suite.
+- CI compiles the executable product, runs the package test suite, packages an unsigned `.app`, and uploads a short-lived development artifact.
 
 ## Explicit non-capabilities
 
@@ -39,6 +39,17 @@ This candidate does not:
 ## Permission model for future adapters
 
 Every future adapter must declare a bounded capability and scope. Read access, write access, deployment, publication, credential administration, and destructive operations must remain distinct capabilities. The runtime policy gate—not the UI or a language model—must authorize execution. Each completed operation must return a source-linked result and evidence reference.
+
+## Local development run
+
+From the repository root on a supported Mac:
+
+1. Start the existing local server with `python3 services/innovation_server/server.py` (default bind: `127.0.0.1:8765`).
+2. Package the app with `bash scripts/package-macos-control-center.sh`.
+3. Launch the unsigned development bundle with `open apps/apple-macos-pilot/.build/package/VAIXLNSControlCenter.app`.
+4. Use **Integrations → Refresh** to check the loopback health endpoint and read the local job list.
+
+The app is intentionally limited to loopback GET requests. The server's other supported actions are not exposed as app controls in this version.
 
 ## Verification ladder
 
