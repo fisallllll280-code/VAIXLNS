@@ -27,6 +27,10 @@ The workflow currently covers eight repository surfaces:
 
 Each job is independent. A failure in one repository does not prevent the remaining repositories from being tested. The final summary fails if any required job fails or is skipped.
 
+## Coverage of the 51-repository inventory
+
+The source inventory snapshot records 51 repositories. This execution plan selects eight executable candidates for isolated CI, keeps VAIXLNS itself as the control plane, and records the other 42 entries explicitly as deferred/reference-only with a reason and next action in the machine-readable execution manifest. They are not silently discarded or treated as runnable modules. The deferred set includes upstream/tooling repositories awaiting license and role review, placeholder/duplicate/unclassified repositories awaiting content and lineage audit, historical artifacts, incomplete private candidates, and documentation/contract artifacts that are not runtimes. The inventory snapshot is dated 2026-10-09 and must be refreshed before further expansion.
+
 ## Task routing
 
 The machine-readable route table is `registry/federation/federated-task-routing.v1.json`. The execution pins and test commands are in `registry/federation/federated-repository-execution.v1.json`.
@@ -51,7 +55,7 @@ NAXLNS is private. Add a fine-grained GitHub token as the repository Actions sec
 ## Identity and admission holds
 
 - NEXENT may run its own tests, but the NEXNET ↔ NEXENT identity mapping remains unverified.
-- NAXLNS may run its own tests, but the VLNS ↔ NAXLNS identity mapping remains unverified.
+- NAXLNS may run its own tests after the read-only private-repository secret is configured, but the VLNS ↔ NAXLNS identity mapping remains unverified.
 - vaixlns-core remains in conflict review; only its explicit boundary suite is run here.
 - VX-runtime is verified as a repository candidate, not as a live production instance.
 - VAIXLNS-unified is an integration candidate, not a production endpoint.
