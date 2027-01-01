@@ -93,6 +93,17 @@ class RepositoryTaskRoutingTests(unittest.TestCase):
         self.assertEqual(repository["activation_state"], "FEATURE_IMPLEMENTATION_NOT_ADMITTED")
         self.assertIn("canonical agent registration without admission", repository["blocked"])
 
+    def test_cli_is_plan_first_and_requires_explicit_dispatch_confirmation(self):
+        script = (ROOT / "scripts" / "vaixlns-task.ps1").read_text(encoding="utf-8")
+        self.assertIn('[string]$Action = "List"', script)
+        self.assertIn("if (-not $ConfirmExecution)", script)
+        self.assertIn("& gh workflow run", script)
+
+    def test_cli_fails_closed_when_pinned_revision_changes(self):
+        script = (ROOT / "scripts" / "vaixlns-task.ps1").read_text(encoding="utf-8")
+        self.assertIn("$ActualSha -ne $Target.pinned_sha", script)
+        self.assertIn("No workflow was started", script)
+
 
 if __name__ == "__main__":
     unittest.main()
