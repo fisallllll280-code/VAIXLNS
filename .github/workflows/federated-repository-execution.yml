@@ -186,6 +186,7 @@ jobs:
           repository: fisallllll280-code/NAXLNS
           ref: 65d4d8d81aa6fc76848a0690346e8eec46f8cc1d
           path: source
+          token: ${{ secrets.VAIXLNS_FEDERATION_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
