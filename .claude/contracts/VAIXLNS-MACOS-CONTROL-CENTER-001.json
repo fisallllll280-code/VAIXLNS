@@ -1,0 +1,82 @@
+{
+  "task_id": "VAIXLNS-MACOS-CONTROL-CENTER-001",
+  "version": "1.0.0",
+  "objective": "Provide a native macOS SwiftUI control center with read-only visibility into the existing local VAIXLNS innovation server, explicit authority boundaries, and a reproducible unsigned development app package.",
+  "base_branch": "main",
+  "base_commit": "a2f375b5f187a731accf4cd3e26b901b60e3ca3f",
+  "working_branch": "feat/apple-foundation-models-verification",
+  "scope_note": "This contract records the additional control-center scope for review after implementation commits had already been added to the existing Apple verification branch. It is not represented as a pre-implementation contract. The user's explicit request to continue the VAIXLNS macOS interface is the task authorization; independent review must evaluate this scope and its evidence. A follow-up task-router integration extends the existing routing catalog and PowerShell dispatcher with a single aggregate CI route; the SwiftUI app bundles a generated catalog copy validated against the canonical registry. This remains CI-only and does not enable runtime edges.",
+  "allowed_paths": [
+    ".claude/contracts/VAIXLNS-MACOS-CONTROL-CENTER-001.json",
+    ".github/workflows/apple-macos-pilot.yml",
+    "apps/apple-macos-pilot/Package.swift",
+    "apps/apple-macos-pilot/Sources/VAIXLNSControlCenter/**",
+    "docs/integration/VAIXLNS_MACOS_CONTROL_CENTER_V1.md",
+    "scripts/package-macos-control-center.sh",
+    "registry/repository-task-routing.v1.json",
+    "apps/apple-macos-pilot/Sources/VAIXLNSControlCenter/Resources/repository-task-routing.v1.json",
+    "scripts/vaixlns-task.ps1",
+    "scripts/validate_task_routing_resource.py",
+    ".github/workflows/federated-repository-execution.yml",
+    "registry/federation/federated-repository-execution.v1.json"
+  ],
+  "forbidden_paths": [
+    "project.genome",
+    "docs/canonical/**",
+    "registry/**",
+    "schemas/**",
+    "secrets/**",
+    "deployment configuration",
+    "historical contracts and receipts"
+  ],
+  "allowed_network_operations": [
+    "HTTP GET http://127.0.0.1:8765/health",
+    "HTTP GET http://127.0.0.1:8765/v1/jobs"
+  ],
+  "forbidden_operations": [
+    "delete",
+    "rename",
+    "force-push",
+    "merge",
+    "deploy",
+    "publish",
+    "canonical promotion",
+    "credential creation or access",
+    "external network calls",
+    "HTTP POST, PUT, PATCH, or DELETE from the app",
+    "job submission or mutation from the app",
+    "arbitrary shell execution from the app",
+    "model tool registration",
+    "repository mutation from App Intents"
+  ],
+  "acceptance_commands": [
+    "cd apps/apple-macos-pilot && swift build --product VAIXLNSControlCenter",
+    "cd apps/apple-macos-pilot && swift test",
+    "bash scripts/package-macos-control-center.sh",
+    "plutil -lint apps/apple-macos-pilot/.build/package/VAIXLNSControlCenter.app/Contents/Info.plist"
+  ],
+  "required_checks": [
+    "The SwiftUI executable target compiles on a macOS runner.",
+    "Existing Apple pilot and Foundation Models adapter tests pass.",
+    "The local server client performs only GET requests to the two explicit loopback paths.",
+    "The UI reports unconfigured external services as NOT CONNECTED.",
+    "Approval requests are session-only and do not authorize or execute operations.",
+    "The unsigned development app bundle is created and uploaded as a CI artifact.",
+    "No live Apple device, Shortcuts, Foundation Models inference, or external service capability is claimed without device evidence.",
+    "Existing canonical, registry, schema, and historical artifacts remain unchanged.",
+    "The SwiftUI task router loads the bundled catalog through SwiftPM resources.",
+    "The bundled catalog is byte-identical to registry/repository-task-routing.v1.json.",
+    "The federated verification task dispatches one VAIXLNS aggregate workflow, not independent unreviewed repository mutations."
+  ],
+  "security_checks": [
+    "No credentials or secrets are requested, stored, or logged.",
+    "The local server client is fixed to loopback address 127.0.0.1 and GET-only endpoints.",
+    "No external side effects, job submissions, or repository writes are available through the UI.",
+    "Job completion is not treated as independent verification or canonical proof.",
+    "The app package is unsigned and not represented as ready for public distribution.",
+    "Future write capabilities must be separate scoped adapters guarded by runtime policy and explicit user authorization."
+  ],
+  "rollback_recovery": "Close the pull request without merging if acceptance checks fail; preserve the branch, commits, logs, and review evidence. Do not reset or delete the branch automatically.",
+  "independent_verification": "GitHub Actions macOS build, test, and packaging evidence plus independent review. Physical-device launch, Shortcuts behavior, Foundation Models inference, and live external integrations require separate evidence.",
+  "lifecycle": "IMPLEMENTED_CANDIDATE_CI_PENDING"
+}

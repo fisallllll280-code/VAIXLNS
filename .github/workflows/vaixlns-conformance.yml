@@ -30,6 +30,7 @@ jobs:
           python -m json.tool registry/evidence/control-plane-proof.json >/dev/null
           python -m json.tool registry/omega/federation-source-lock.v1.json >/dev/null
           python -m json.tool registry/repository-orchestration/REPOSITORY_FACTORY_MANIFEST_V1.json >/dev/null
+          python -m json.tool registry/repository-task-routing.v1.json >/dev/null
 
       - name: Compile control tooling
         run: |
@@ -76,6 +77,12 @@ jobs:
 
       - name: Run test suite
         run: python -m unittest discover -s tests -v
+
+      - name: Validate repository task router CLI
+        shell: pwsh
+        run: |
+          ./scripts/vaixlns-task.ps1 -Action List
+          ./scripts/vaixlns-task.ps1 -Action Plan -TaskId TASK-ENGINEERING-ASSURANCE-001
 
       - name: Run deep-index agent execution preflight
         shell: bash

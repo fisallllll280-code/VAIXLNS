@@ -1,11 +1,30 @@
 name: Apple macOS Read-only Pilot
 
 on:
+  push:
+    branches:
+      - feat/apple-foundation-models-verification
+    paths:
+      - "apps/apple-macos-pilot/**"
+      - ".claude/contracts/VAIXLNS-APPLE-FOUNDATION-MODELS-VERIFY-001.json"
+      - ".claude/contracts/VAIXLNS-MACOS-CONTROL-CENTER-001.json"
+      - "scripts/package-macos-control-center.sh"
+      - "scripts/validate_task_routing_resource.py"
+      - "scripts/vaixlns-task.ps1"
+      - "registry/repository-task-routing.v1.json"
+      - "docs/integration/VAIXLNS_APPLE_FOUNDATION_MODELS_VERIFICATION_V1.md"
+      - "docs/integration/VAIXLNS_MACOS_CONTROL_CENTER_V1.md"
+      - ".github/workflows/apple-macos-pilot.yml"
   pull_request:
     paths:
       - "apps/apple-macos-pilot/**"
       - "docs/integration/VAIXLNS_APPLE_MACOS_PILOT_V1.md"
+      - "docs/integration/VAIXLNS_APPLE_FOUNDATION_MODELS_VERIFICATION_V1.md"
+      - "docs/integration/VAIXLNS_MACOS_CONTROL_CENTER_V1.md"
       - ".claude/contracts/VAIXLNS-APPLE-MACOS-PILOT-001.json"
+      - ".claude/contracts/VAIXLNS-APPLE-FOUNDATION-MODELS-VERIFY-001.json"
+      - ".claude/contracts/VAIXLNS-MACOS-CONTROL-CENTER-001.json"
+      - "scripts/package-macos-control-center.sh"
       - ".github/workflows/apple-macos-pilot.yml"
   workflow_dispatch:
 
@@ -13,7 +32,7 @@ permissions:
   contents: read
 
 jobs:
-  swift-test:
+  build-test-package:
     runs-on: macos-latest
     timeout-minutes: 10
     defaults:
@@ -21,7 +40,22 @@ jobs:
         working-directory: apps/apple-macos-pilot
     steps:
       - uses: actions/checkout@v4
+      - name: Validate bundled task routing catalog
+        run: python ../../scripts/validate_task_routing_resource.py
       - name: Show Swift toolchain
         run: swift --version
-      - name: Build and test package
+      - name: Build native control center
+        run: swift build --product VAIXLNSControlCenter
+      - name: Run package tests
         run: swift test
+      - name: Package unsigned macOS app
+        run: bash ../../scripts/package-macos-control-center.sh
+        env:
+          VAIXLNS_DIST_DIR: ${{ runner.temp }}/vaixlns-dist
+      - name: Upload unsigned development app
+        uses: actions/upload-artifact@v4
+        with:
+          name: VAIXLNSControlCenter-macos-unsigned
+          path: ${{ runner.temp }}/vaixlns-dist/VAIXLNSControlCenter-unsigned.zip
+          if-no-files-found: error
+          retention-days: 7

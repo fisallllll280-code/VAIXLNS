@@ -1,0 +1,467 @@
+{
+  "schema": "VAIXLNS.RepositoryTaskRouting.v1",
+  "version": "1.0.0",
+  "authority": "VAIXLNS",
+  "status": "IMPLEMENTED_CANDIDATE",
+  "policy": {
+    "default_action": "PLAN_ONLY",
+    "source_of_truth": "this catalog plus each repository's pinned source revision and native workflow",
+    "no_duplicate_runtime": true,
+    "preserve_repository_identity_and_history": true,
+    "identity_unverified_blocks_live_activation": true,
+    "ci_success_is_not_runtime_readiness": true,
+    "workflow_dispatch_required_for_manual_ci_dispatch": true,
+    "revision_mismatch_behavior": "HOLD",
+    "production_writes": "DENY_BY_DEFAULT",
+    "external_repo_mutation": "NOT_ALLOWED"
+  },
+  "agent_registry": {
+    "path": "registry/agent_registry.v1.json",
+    "registered_agent_ids": [
+      "AG-001",
+      "AG-002",
+      "AG-003",
+      "AG-004",
+      "AG-005",
+      "AG-006",
+      "AG-007",
+      "AG-008",
+      "AG-009",
+      "AG-010",
+      "AG-011",
+      "AG-012",
+      "AG-013"
+    ]
+  },
+  "repositories": [
+    {
+      "repository": "fisallllll280-code/VAIXLNS",
+      "system": "VAIXLNS",
+      "role": "canonical control plane, registry, governance, admission, recovery",
+      "ref": "main",
+      "pinned_sha": "a2f375b5f187a731accf4cd3e26b901b60e3ca3f",
+      "identity_state": "CANONICAL",
+      "activation_state": "CONTROL_PLANE_SOURCE",
+      "ci": {
+        "workflow_file": ".github/workflows/vaixlns-conformance.yml",
+        "workflow_dispatch": true,
+        "latest_evidence": {
+          "sha": "45a9818520da83ae380bc4100ed77e0d855ded90",
+          "run_id": 53158151112,
+          "workflow": "VAIXLNS Federation Integrity",
+          "conclusion": "success",
+          "event": "pull_request"
+        },
+        "note": "Additional root PR checks passed on this candidate SHA; Apple macOS build remains queued."
+      },
+      "allowed_use": [
+        "task routing",
+        "registry validation",
+        "admission and evidence governance"
+      ],
+      "dispatch_policy": "CI_ONLY"
+    },
+    {
+      "repository": "fisallllll280-code/VAIXLNS-unified",
+      "system": "VAIXLNS",
+      "role": "integrated runtime, API, services and adapters",
+      "ref": "main",
+      "pinned_sha": "a9f95305e33c9b1077a0d63313e02ce8f1241397",
+      "identity_state": "DECLARED_IMPLEMENTATION_SURFACE",
+      "activation_state": "PARTIAL",
+      "ci": {
+        "workflow_file": ".github/workflows/verification.yml",
+        "workflow_dispatch": false,
+        "latest_evidence": {
+          "sha": "a9f95305e33c9b1077a0d63313e02ce8f1241397",
+          "run_id": 53019570004,
+          "workflow": "VAIXLNS Unified Verification",
+          "conclusion": "failure",
+          "failed_test": "tests/test_infrastructure_closure.py::test_server_config_is_secret_free",
+          "failure_summary": "Expected token_env key missing from config/server_endpoints.v1.json; 398 passed, 1 failed."
+        }
+      },
+      "allowed_use": [
+        "integration assembly",
+        "API/service verification",
+        "adapter contract tests"
+      ],
+      "dispatch_policy": "HOLD_UNTIL_CI_REPAIRED"
+    },
+    {
+      "repository": "fisallllll280-code/vaixlns-core",
+      "system": "VAIXLNS",
+      "role": "constitutional core and external integration boundary",
+      "ref": "main",
+      "pinned_sha": "430d5579369709a0ca3d7061fce6f390d02930df",
+      "identity_state": "SOURCE_OBSERVED",
+      "activation_state": "PARTIAL",
+      "ci": {
+        "workflow_file": ".github/workflows/external-integration-boundary.yml",
+        "workflow_dispatch": false,
+        "latest_evidence": {
+          "sha": "430d5579369709a0ca3d7061fce6f390d02930df",
+          "run_id": 37420042912,
+          "workflow": "VAIXLNS Core External Integration Boundary",
+          "conclusion": "success"
+        }
+      },
+      "allowed_use": [
+        "core contract verification",
+        "external integration boundary tests"
+      ],
+      "dispatch_policy": "PUSH_OR_PULL_REQUEST_ONLY"
+    },
+    {
+      "repository": "fisallllll280-code/vaixlns-csd-kernel",
+      "system": "VAIXLNS",
+      "role": "CSD parser/kernel, cryptographic signatures and replay",
+      "ref": "main",
+      "pinned_sha": "4945a75300e62d93ce58f520972976d32b4019bd",
+      "identity_state": "SOURCE_OBSERVED",
+      "activation_state": "PARTIAL",
+      "ci": {
+        "workflow_file": ".github/workflows/test.yml",
+        "workflow_dispatch": true,
+        "latest_evidence": {
+          "sha": "4945a75300e62d93ce58f520972976d32b4019bd",
+          "run_id": 37420548790,
+          "workflow": "CSD Kernel Verification",
+          "conclusion": "success"
+        }
+      },
+      "allowed_use": [
+        "kernel compile",
+        "signature and replay verification",
+        "unit tests"
+      ],
+      "dispatch_policy": "CI_ONLY"
+    },
+    {
+      "repository": "fisallllll280-code/VX-runtime",
+      "system": "VX",
+      "role": "governed execution boundary, event ledger, replay and verification",
+      "ref": "main",
+      "pinned_sha": "eb4075a191016d0e6f91d3b6129ec5aa470717ae",
+      "identity_state": "CANONICAL_SYSTEM_MULTI_REPOSITORY",
+      "activation_state": "PARTIAL_NOT_CONNECTED_TO_CONTROL_PLANE",
+      "ci": {
+        "workflow_file": ".github/workflows/vaixlns-conformance.yml",
+        "workflow_dispatch": true,
+        "latest_evidence": {
+          "sha": "eb4075a191016d0e6f91d3b6129ec5aa470717ae",
+          "run_id": 44953255787,
+          "workflow": "VX Runtime Conformance",
+          "conclusion": "success"
+        },
+        "additional_evidence": {
+          "run_id": 44953255826,
+          "workflow": "VX SCCK Cryptographic Proof Gate",
+          "conclusion": "success"
+        }
+      },
+      "allowed_use": [
+        "bounded execution tests",
+        "deterministic replay",
+        "ledger verification"
+      ],
+      "dispatch_policy": "CI_ONLY"
+    },
+    {
+      "repository": "fisallllll280-code/NEXENT",
+      "system": "NEXENT",
+      "role": "independent discovery, search, research and architecture synthesis",
+      "ref": "main",
+      "pinned_sha": "517c0a5f6cc4a73cb0f4517d250019f46127b232",
+      "identity_state": "INDEPENDENT_PROJECT_IDENTITY",
+      "activation_state": "DISCOVERY_BASELINE_NOT_FEDERATED_RUNTIME",
+      "ci": {
+        "workflow_file": ".github/workflows/ci.yml",
+        "workflow_dispatch": false,
+        "latest_evidence": {
+          "sha": "517c0a5f6cc4a73cb0f4517d250019f46127b232",
+          "run_id": 43173121098,
+          "workflow": "NEXENT CI",
+          "conclusion": "success"
+        }
+      },
+      "allowed_use": [
+        "repository discovery",
+        "capability search",
+        "research synthesis",
+        "candidate architecture generation"
+      ],
+      "dispatch_policy": "PUSH_OR_PULL_REQUEST_ONLY",
+      "boundary": "NEXENT remains independent; no identity alias to NEXNET is assumed."
+    },
+    {
+      "repository": "fisallllll280-code/vaixlns-nexent-vx",
+      "system": "NEXENT_VX_COMPOSITION_CANDIDATE",
+      "role": "experimental NEXENT + VX composition candidate; isolated package and contract tests only",
+      "ref": "main",
+      "pinned_sha": "b2a84ebac07430a349cf343286ae4a84a52e381c",
+      "identity_state": "IDENTITY_AND_RUNTIME_UNVERIFIED",
+      "activation_state": "EXPERIMENTAL_CANDIDATE_CI_ONLY",
+      "ci": {
+        "workflow_file": ".github/workflows/external-integration-boundary.yml",
+        "workflow_dispatch": false,
+        "latest_evidence": {
+          "sha": "b2a84ebac07430a349cf343286ae4a84a52e381c",
+          "run_id": 53159846941,
+          "workflow": "VAIXLNS Federated Repository Execution",
+          "conclusion": "success",
+          "event": "pull_request",
+          "note": "Isolated composition candidate tests passed in VAIXLNS federation run."
+        }
+      },
+      "allowed_use": [
+        "candidate composition tests",
+        "capability and proof boundary evaluation",
+        "isolated integration research"
+      ],
+      "dispatch_policy": "PUSH_OR_PULL_REQUEST_ONLY",
+      "blocked": [
+        "live NEXENT/VX runtime edge",
+        "identity aliasing",
+        "production execution authority"
+      ]
+    },
+    {
+      "repository": "fisallllll280-code/NAXLNS",
+      "system": "VLNS_CANDIDATE",
+      "role": "repository analysis, evidence, proof-gate and engineering verification candidate",
+      "ref": "main",
+      "pinned_sha": "65d4d8d81aa6fc76848a0690346e8eec46f8cc1d",
+      "identity_state": "IDENTITY_UNVERIFIED",
+      "activation_state": "CI_ONLY_NO_LIVE_FEDERATION",
+      "ci": {
+        "workflow_file": ".github/workflows/vaixlns-conformance.yml",
+        "workflow_dispatch": true,
+        "latest_evidence": {
+          "sha": "65d4d8d81aa6fc76848a0690346e8eec46f8cc1d",
+          "run_id": 40800287223,
+          "workflow": "NAXLNS Conformance",
+          "conclusion": "success"
+        },
+        "additional_evidence": {
+          "run_id": 40800287247,
+          "workflow": "VX 100 Model Challenge Harness",
+          "conclusion": "success"
+        }
+      },
+      "allowed_use": [
+        "read-only conformance",
+        "static repository analysis",
+        "schema validation"
+      ],
+      "dispatch_policy": "CI_ONLY",
+      "blocked": [
+        "live VLNS activation",
+        "cross-system authority",
+        "canonical identity mapping"
+      ]
+    },
+    {
+      "repository": "fisallllll280-code/vx-agents-fabric",
+      "system": "VX_AGENT_FABRIC_CANDIDATE",
+      "role": "specialist agent coordination and research/engineering handoffs",
+      "ref": "main",
+      "pinned_sha": "f0b3374a4245a8d128afc4bf05303c27b59c23fb",
+      "identity_state": "SOURCE_OBSERVED_CANDIDATE",
+      "activation_state": "FEATURE_IMPLEMENTATION_NOT_ADMITTED",
+      "ci": {
+        "workflow_file": ".github/workflows/tests.yml",
+        "workflow_dispatch": false,
+        "latest_evidence": {
+          "sha": "f0b3374a4245a8d128afc4bf05303c27b59c23fb",
+          "run_id": 42949458361,
+          "workflow": "VX Agents Fabric Tests",
+          "conclusion": "success"
+        }
+      },
+      "allowed_use": [
+        "candidate agent orchestration",
+        "handoff contract evaluation",
+        "isolated unit tests"
+      ],
+      "dispatch_policy": "PUSH_OR_PULL_REQUEST_ONLY",
+      "blocked": [
+        "canonical agent registration without admission",
+        "production tool authority"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "TASK-REPOSITORY-INTAKE-001",
+      "name": "Repository intake and lineage",
+      "description": "Pin revisions, inspect manifests, licenses, entrypoints, workflows and source lineage.",
+      "agent_ids": [
+        "AG-001",
+        "AG-002",
+        "AG-005"
+      ],
+      "repository_targets": [
+        "fisallllll280-code/VAIXLNS",
+        "fisallllll280-code/NEXENT",
+        "fisallllll280-code/NAXLNS",
+        "fisallllll280-code/VX-runtime"
+      ],
+      "mode": "READ_ONLY",
+      "output": "source-pinned repository intake records and unresolved identity list"
+    },
+    {
+      "task_id": "TASK-CAPABILITY-DISCOVERY-001",
+      "name": "Capability discovery and architecture synthesis",
+      "description": "Discover reusable capabilities and produce candidate compositions without changing canonical state.",
+      "agent_ids": [
+        "AG-003",
+        "AG-004",
+        "AG-007",
+        "AG-008"
+      ],
+      "repository_targets": [
+        "fisallllll280-code/NEXENT",
+        "fisallllll280-code/VAIXLNS-unified"
+      ],
+      "mode": "PROPOSAL_ONLY",
+      "output": "capability graph, candidate architecture and dependency gaps"
+    },
+    {
+      "task_id": "TASK-ENGINEERING-ASSURANCE-001",
+      "name": "Engineering assurance and proof",
+      "description": "Validate contracts, schemas, cryptographic kernel behavior, replay and adversarial boundaries.",
+      "agent_ids": [
+        "AG-006",
+        "AG-009",
+        "AG-010"
+      ],
+      "repository_targets": [
+        "fisallllll280-code/vaixlns-core",
+        "fisallllll280-code/vaixlns-csd-kernel",
+        "fisallllll280-code/VX-runtime",
+        "fisallllll280-code/NAXLNS"
+      ],
+      "mode": "CI_ONLY",
+      "output": "revision-bound test and verification evidence"
+    },
+    {
+      "task_id": "TASK-GOVERNED-EXECUTION-001",
+      "name": "Governed execution and recovery",
+      "description": "Route only admitted execution requests through VX and inspect runtime receipts and replay evidence.",
+      "agent_ids": [
+        "AG-011",
+        "AG-012",
+        "AG-010"
+      ],
+      "repository_targets": [
+        "fisallllll280-code/VX-runtime",
+        "fisallllll280-code/VAIXLNS-unified",
+        "fisallllll280-code/VAIXLNS"
+      ],
+      "mode": "PLAN_ONLY_UNTIL_RUNTIME_GATE",
+      "output": "execution plan, policy decision, event receipt and replay verification"
+    },
+    {
+      "task_id": "TASK-AGENT-FABRIC-001",
+      "name": "Specialist agent fabric evaluation",
+      "description": "Evaluate agent handoff, task decomposition and specialist coordination; keep candidate isolated until admission.",
+      "agent_ids": [
+        "AG-005",
+        "AG-007",
+        "AG-008",
+        "AG-009",
+        "AG-010"
+      ],
+      "repository_targets": [
+        "fisallllll280-code/vx-agents-fabric",
+        "fisallllll280-code/NAXLNS",
+        "fisallllll280-code/VAIXLNS"
+      ],
+      "mode": "CANDIDATE_EVALUATION_ONLY",
+      "output": "agent capability map, isolation review and comparative test evidence"
+    },
+    {
+      "task_id": "TASK-FEDERATED-INTEGRATION-001",
+      "name": "Federated system integration",
+      "description": "Validate typed interfaces and contracts between VAIXLNS, VX, NEXENT and candidate surfaces; no identity inference.",
+      "agent_ids": [
+        "AG-002",
+        "AG-004",
+        "AG-009",
+        "AG-010",
+        "AG-011",
+        "AG-013"
+      ],
+      "repository_targets": [
+        "fisallllll280-code/VAIXLNS",
+        "fisallllll280-code/VAIXLNS-unified",
+        "fisallllll280-code/VX-runtime",
+        "fisallllll280-code/NEXENT",
+        "fisallllll280-code/NAXLNS"
+      ],
+      "mode": "CONTRACT_AND_TEST_ONLY",
+      "output": "compatibility matrix, edge status and admission proposal"
+    },
+    {
+      "task_id": "TASK-FEDERATED-REPOSITORY-VERIFICATION-001",
+      "name": "Federated repository verification",
+      "description": "Run the central VAIXLNS workflow that checks out eight pinned repository candidates in isolated jobs, executes each repository's native tests, and collects one evidence receipt per repository.",
+      "agent_ids": [
+        "AG-002",
+        "AG-005",
+        "AG-006",
+        "AG-009",
+        "AG-010",
+        "AG-013"
+      ],
+      "repository_targets": [
+        "fisallllll280-code/VAIXLNS-unified",
+        "fisallllll280-code/vaixlns-core",
+        "fisallllll280-code/vaixlns-csd-kernel",
+        "fisallllll280-code/VX-runtime",
+        "fisallllll280-code/NEXENT",
+        "fisallllll280-code/vaixlns-nexent-vx",
+        "fisallllll280-code/NAXLNS",
+        "fisallllll280-code/vx-agents-fabric",
+        "fisallllll280-code/VAIXLNS"
+      ],
+      "mode": "CI_ONLY",
+      "output": "eight repository results, eight source-pinned receipts, and one combined federated-run evidence artifact",
+      "execution_workflow": {
+        "repository": "fisallllll280-code/VAIXLNS",
+        "workflow_file": ".github/workflows/federated-repository-execution.yml",
+        "ref": "main",
+        "dispatch_enabled": true,
+        "requires_merged_workflow": true,
+        "required_permission": "Actions: write",
+        "execution_manifest": "registry/federation/federated-repository-execution.v1.json",
+        "note": "The workflow tests source at immutable SHAs and never grants runtime or production authority."
+      }
+    }
+  ],
+  "execution_contract": {
+    "command_file": "scripts/vaixlns-task.ps1",
+    "powershell_compatibility": "5.1+",
+    "actions": [
+      "List",
+      "Plan",
+      "Dispatch"
+    ],
+    "default_action": "List",
+    "dispatch_requires": "-ConfirmExecution",
+    "dispatch_behavior": "Only CI workflows with workflow_dispatch=true; checks current branch SHA equals pinned_sha before dispatch; no deploy/publish/write operations.",
+    "github_cli_requirement": "gh authenticated with repository Actions write permission for each explicitly selected target.",
+    "limitations": "This catalog does not execute repository source locally and does not establish live runtime connectivity.",
+    "federation_execution_manifest": "registry/federation/federated-repository-execution.v1.json"
+  },
+  "evidence_notes": [
+    "CI evidence records the exact repository SHA and run ID observed during catalog construction.",
+    "VAIXLNS-unified latest full verification on main failed: one configuration assertion, while 398 tests passed.",
+    "Green CI on NAXLNS does not resolve the VLNS↔NAXLNS identity mapping.",
+    "NEXENT remains independent from VAIXLNS and is not treated as the NEXNET identity.",
+    "The 2026-10-09 connected repository snapshot contains 51 repositories; it is historical and is not a current audit of all repository contents.",
+    "The aggregate federated verification workflow is a single CI dispatch target; it runs the eight candidate repositories independently and collects receipts.",
+    "The experimental vaixlns-nexent-vx repository is tested separately and does not establish a live NEXENT/VX connection."
+  ]
+}
