@@ -190,12 +190,30 @@
       ],
       "next": [],
       "authority_note": "Only VAIXLNS governance can admit an integration; repository CI success is necessary evidence, never sufficient authority."
+    },
+    {
+      "task_type": "validate_nexent_vx_composition_candidate",
+      "owner": "vaixlns-nexent-vx",
+      "repository": "fisallllll280-code/vaixlns-nexent-vx",
+      "mode": "isolated_experimental_candidate_tests",
+      "inputs": [
+        "pinned candidate source",
+        "candidate-local fixtures"
+      ],
+      "outputs": [
+        "composition candidate test evidence"
+      ],
+      "next": [
+        "control_plane_reconciliation"
+      ],
+      "identity_gate": "Composition and live runtime identity remain unverified; test success does not enable NEXENT/VX runtime edge."
     }
   ],
   "pipeline_order": [
     "discover_research_capabilities",
     "audit_repository_or_claims",
     "design_and_assemble_candidate",
+    "validate_nexent_vx_composition_candidate",
     "governed_execution_test",
     "specialized_kernel_verification",
     "agent_task_decomposition_and_review",
