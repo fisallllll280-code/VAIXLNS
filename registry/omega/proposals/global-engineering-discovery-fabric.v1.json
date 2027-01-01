@@ -161,7 +161,6 @@
       "official_reference": "https://learn.microsoft.com/en-us/partner-center/announcements/2026-september",
       "integration_state": "FUTURE_BUSINESS_TRACK",
       "relationship_state": "NO_PARTNERSHIP_CLAIM"
-    }
     },
     {
       "provider": "Apple",
@@ -169,6 +168,7 @@
       "official_reference": "https://developer.apple.com/apple-intelligence/",
       "integration_state": "RESEARCH_CANDIDATE",
       "relationship_state": "NO_PARTNERSHIP_CLAIM"
+    }
   ],
   "lifecycle": ["PROPOSAL", "SPECIFIED", "IMPLEMENTED", "PARTIAL", "VERIFIED", "QUARANTINED", "SUPERSEDED"],
   "initial_delivery_plan": [
