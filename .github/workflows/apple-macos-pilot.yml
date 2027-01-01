@@ -37,3 +37,14 @@ jobs:
         run: swift build --product VAIXLNSControlCenter
       - name: Run package tests
         run: swift test
+      - name: Package unsigned macOS app
+        run: bash ../../scripts/package-macos-control-center.sh
+        env:
+          VAIXLNS_DIST_DIR: ${{ runner.temp }}/vaixlns-dist
+      - name: Upload unsigned development app
+        uses: actions/upload-artifact@v4
+        with:
+          name: VAIXLNSControlCenter-macos-unsigned
+          path: ${{ runner.temp }}/vaixlns-dist/VAIXLNSControlCenter-unsigned.zip
+          if-no-files-found: error
+          retention-days: 7
