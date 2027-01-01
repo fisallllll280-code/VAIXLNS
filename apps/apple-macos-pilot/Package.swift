@@ -10,12 +10,20 @@ let package = Package(
         .library(
             name: "VAIXLNSApplePilot",
             targets: ["VAIXLNSApplePilot"]
+        ),
+        .executable(
+            name: "VAIXLNSControlCenter",
+            targets: ["VAIXLNSControlCenter"]
         )
     ],
     targets: [
         .target(
             name: "VAIXLNSApplePilot",
             dependencies: []
+        ),
+        .executableTarget(
+            name: "VAIXLNSControlCenter",
+            dependencies: ["VAIXLNSApplePilot"]
         ),
         .testTarget(
             name: "VAIXLNSApplePilotTests",
