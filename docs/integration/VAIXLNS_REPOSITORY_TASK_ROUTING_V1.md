@@ -57,7 +57,7 @@ The command requires GitHub CLI authentication and Actions write permission for 
 
 ## Important dispatch limits
 
-- `vaixlns-csd-kernel`, `VX-runtime`, and `NAXLNS` expose manual CI workflows.
+- `VAIXLNS`, `vaixlns-csd-kernel`, `VX-runtime`, and `NAXLNS` expose manual CI workflows.
 - `VAIXLNS-unified`, `vaixlns-core`, `NEXENT`, and `vx-agents-fabric` currently use push/pull-request CI triggers in the inspected workflows; the script will not fabricate a manual dispatch route for them.
 - NAXLNS is CI-only while the VLNS ↔ NAXLNS identity mapping remains unresolved.
 - VAIXLNS-unified is held from dispatch in this catalog because its latest full verification on the pinned main revision failed at `tests/test_infrastructure_closure.py::test_server_config_is_secret_free`: expected `token_env` was missing from `config/server_endpoints.v1.json`; 398 tests passed and 1 failed.
