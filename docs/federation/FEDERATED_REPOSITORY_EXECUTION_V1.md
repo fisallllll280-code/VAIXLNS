@@ -22,7 +22,7 @@ The workflow currently covers seven repository surfaces:
 | `vaixlns-csd-kernel` | Specialized kernel | Compile and native pytest |
 | `VX-runtime` | Governed execution and replay | Compile, tests, external boundary, deterministic demo/restart evidence |
 | `NEXENT` | Discovery and engineering research | Python tests and Rust evidence-engine tests |
-| `NAXLNS` | Repository analysis and conformance | Syntax, unit tests, static-analysis schema smoke |
+| `NAXLNS` | Repository analysis and conformance | Syntax, unit tests, static-analysis schema smoke; private checkout requires a read-only `VAIXLNS_FEDERATION_TOKEN` secret |
 | `vx-agents-fabric` | Specialist-agent orchestration | Native unit tests |
 
 Each job is independent. A failure in one repository does not prevent the remaining repositories from being tested. The final summary fails if any required job fails or is skipped.
@@ -43,6 +43,10 @@ Default task path:
 8. VAIXLNS — reconcile evidence and decide ADMIT / REJECT / HOLD / RETURN_FOR_RESEARCH.
 
 This is a routing and evidence sequence, not an assertion that the repositories are already connected at runtime. Handoffs currently use pinned source references, CI run links, and test artifacts; no direct imports, shared runtime, or implicit authority transfer is allowed.
+
+## Required repository secret
+
+NAXLNS is private. Add a fine-grained GitHub token as the repository Actions secret `VAIXLNS_FEDERATION_TOKEN`, scoped only to `fisallllll280-code/NAXLNS` with **Contents: read**. The workflow does not print or persist the checkout credential. Without this secret, the NAXLNS job fails at checkout and the federation summary remains failed/HOLD; it is not silently counted as verified.
 
 ## Identity and admission holds
 
