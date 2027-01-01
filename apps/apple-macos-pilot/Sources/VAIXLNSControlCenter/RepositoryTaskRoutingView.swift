@@ -115,19 +115,24 @@ struct RepositoryTaskRoutingView: View {
                     if let task = selectedTask {
                         taskDetail(task, catalog: catalog)
                     } else {
-                        ContentUnavailableView(
-                            "No task routes",
-                            systemImage: "arrow.triangle.branch",
-                            description: Text("The routing catalog contains no task definitions.")
-                        )
+                        VStack(alignment: .leading, spacing: 8) {
+                            Label("No task routes", systemImage: "arrow.triangle.branch")
+                                .font(.headline)
+                            Text("The routing catalog contains no task definitions.")
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
                 }
             } else if let loadError {
-                ContentUnavailableView(
-                    "Routing catalog unavailable",
-                    systemImage: "exclamationmark.triangle",
-                    description: Text(loadError)
-                )
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("Routing catalog unavailable", systemImage: "exclamationmark.triangle")
+                        .font(.headline)
+                    Text(loadError)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(28)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ProgressView("Loading repository routes…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -232,7 +237,7 @@ struct RepositoryTaskRoutingView: View {
                 .foregroundStyle(.secondary)
             Text(route.ci.workflowDispatch ? "Manual CI dispatch supported" : "CI runs on push / pull request")
                 .font(.caption2.weight(.medium))
-                .foregroundStyle(route.ci.workflowDispatch ? .green : .secondary)
+                .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, 3)
