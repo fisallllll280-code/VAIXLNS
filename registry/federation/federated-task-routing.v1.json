@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "VAIXLNS.FEDERATED_TASK_EXECUTION_CROSSWALK.V1",
+  "classification": "SUPPLEMENTAL_EXECUTION_CROSSWALK",
+  "owner": "VAIXLNS",
+  "extends": "registry/repository-task-routing.v1.json",
+  "execution_manifest": "registry/federation/federated-repository-execution.v1.json",
+  "policy": {
+    "single_task_catalog": true,
+    "task_definition_authority": "registry/repository-task-routing.v1.json",
+    "repository_pin_and_native_test_authority": "registry/federation/federated-repository-execution.v1.json",
+    "no_duplicate_task_definitions": true,
+    "no_direct_cross_repository_imports": true,
+    "no_identity_inference": true,
+    "missing_evidence": "HOLD",
+    "ci_success_is_not_runtime_readiness": true,
+    "production_authority": "DENY_BY_DEFAULT"
+  },
+  "task_bindings": [
+    {
+      "task_id": "TASK-REPOSITORY-INTAKE-001",
+      "stages": [
+        "G0_PIN_INVENTORY",
+        "G1_RESOLVE_IDENTITY"
+      ],
+      "lane_ids": [
+        "VAIXLNS-UNIFIED",
+        "NEXENT",
+        "NAXLNS",
+        "VX-RUNTIME"
+      ],
+      "mode": "READ_ONLY"
+    },
+    {
+      "task_id": "TASK-CAPABILITY-DISCOVERY-001",
+      "stages": [
+        "DISCOVER",
+        "DESIGN"
+      ],
+      "lane_ids": [
+        "NEXENT",
+        "VAIXLNS-UNIFIED",
+        "NEXENT-VX-COMPOSITION"
+      ],
+      "mode": "PROPOSAL_ONLY"
+    },
+    {
+      "task_id": "TASK-ENGINEERING-ASSURANCE-001",
+      "stages": [
+        "COMPILE",
+        "TEST",
+        "VERIFY"
+      ],
+      "lane_ids": [
+        "VAIXLNS-CORE",
+        "CSD-KERNEL",
+        "VX-RUNTIME",
+        "NAXLNS"
+      ],
+      "mode": "CI_ONLY"
+    },
+    {
+      "task_id": "TASK-GOVERNED-EXECUTION-001",
+      "stages": [
+        "SANDBOX_EXECUTION",
+        "REPLAY",
+        "RECOVERY"
+      ],
+      "lane_ids": [
+        "VX-RUNTIME",
+        "VAIXLNS-UNIFIED"
+      ],
+      "mode": "PLAN_ONLY_UNTIL_RUNTIME_GATE"
+    },
+    {
+      "task_id": "TASK-AGENT-FABRIC-001",
+      "stages": [
+        "DECOMPOSE",
+        "SPECIALIST_REVIEW"
+      ],
+      "lane_ids": [
+        "VX-AGENTS-FABRIC",
+        "NEXENT-VX-COMPOSITION"
+      ],
+      "mode": "CANDIDATE_EVALUATION_ONLY"
+    },
+    {
+      "task_id": "TASK-FEDERATED-INTEGRATION-001",
+      "stages": [
+        "CONTRACT_VALIDATE",
+        "NEGATIVE_TEST",
+        "RECONCILE"
+      ],
+      "lane_ids": [
+        "VAIXLNS-UNIFIED",
+        "VX-RUNTIME",
+        "NEXENT",
+        "NAXLNS",
+        "NEXENT-VX-COMPOSITION"
+      ],
+      "mode": "CONTRACT_AND_TEST_ONLY"
+    },
+    {
+      "task_id": "TASK-FEDERATED-REPOSITORY-VERIFICATION-001",
+      "stages": [
+        "RUN_EIGHT_ISOLATED_CI_LANES",
+        "COLLECT_EIGHT_RECEIPTS",
+        "ASSEMBLE_RUN_EVIDENCE"
+      ],
+      "lane_ids": [
+        "VAIXLNS-UNIFIED",
+        "VAIXLNS-CORE",
+        "CSD-KERNEL",
+        "VX-RUNTIME",
+        "NEXENT",
+        "NEXENT-VX-COMPOSITION",
+        "NAXLNS",
+        "VX-AGENTS-FABRIC"
+      ],
+      "mode": "CI_ONLY",
+      "dispatch_owner": "fisallllll280-code/VAIXLNS",
+      "workflow_file": ".github/workflows/federated-repository-execution.yml"
+    }
+  ],
+  "pipeline_order": [
+    "G0_PIN_INVENTORY",
+    "G1_RESOLVE_IDENTITY",
+    "DISCOVER",
+    "DESIGN",
+    "COMPILE",
+    "TEST",
+    "VERIFY",
+    "SANDBOX_EXECUTION",
+    "REPLAY",
+    "COLLECT_EVIDENCE",
+    "RECONCILE",
+    "VAIXLNS_ADMISSION"
+  ],
+  "handoff_contract": {
+    "required": [
+      "task_id",
+      "source_repository",
+      "target_repository",
+      "target_ref",
+      "input_artifact_refs",
+      "constraints",
+      "expected_output",
+      "evidence_refs",
+      "authority_scope",
+      "expiry"
+    ],
+    "transport": "Pinned repository SHAs, GitHub Actions run URLs, and short-lived receipt artifacts.",
+    "future_runtime_gate": "Versioned adapter contract, verified identity, bounded capabilities, negative tests, durable receipt, independent replay, and separate VAIXLNS admission."
+  },
+  "lifecycle": {
+    "routing": "DELEGATED_TO_EXISTING_REPOSITORY_TASK_ROUTING_CATALOG",
+    "verification": "IMPLEMENTED_CANDIDATE",
+    "runtime_interconnection": "SPECIFIED_NOT_CONNECTED",
+    "canonical": "NOT_CANONICAL"
+  }
+}
