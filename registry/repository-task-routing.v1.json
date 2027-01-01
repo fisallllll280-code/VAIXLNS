@@ -195,6 +195,38 @@
       "boundary": "NEXENT remains independent; no identity alias to NEXNET is assumed."
     },
     {
+      "repository": "fisallllll280-code/vaixlns-nexent-vx",
+      "system": "NEXENT_VX_COMPOSITION_CANDIDATE",
+      "role": "experimental NEXENT + VX composition candidate; isolated package and contract tests only",
+      "ref": "main",
+      "pinned_sha": "b2a84ebac07430a349cf343286ae4a84a52e381c",
+      "identity_state": "IDENTITY_AND_RUNTIME_UNVERIFIED",
+      "activation_state": "EXPERIMENTAL_CANDIDATE_CI_ONLY",
+      "ci": {
+        "workflow_file": ".github/workflows/external-integration-boundary.yml",
+        "workflow_dispatch": false,
+        "latest_evidence": {
+          "sha": "b2a84ebac07430a349cf343286ae4a84a52e381c",
+          "run_id": 53159846941,
+          "workflow": "VAIXLNS Federated Repository Execution",
+          "conclusion": "success",
+          "event": "pull_request",
+          "note": "Isolated composition candidate tests passed in VAIXLNS federation run."
+        }
+      },
+      "allowed_use": [
+        "candidate composition tests",
+        "capability and proof boundary evaluation",
+        "isolated integration research"
+      ],
+      "dispatch_policy": "PUSH_OR_PULL_REQUEST_ONLY",
+      "blocked": [
+        "live NEXENT/VX runtime edge",
+        "identity aliasing",
+        "production execution authority"
+      ]
+    },
+    {
       "repository": "fisallllll280-code/NAXLNS",
       "system": "VLNS_CANDIDATE",
       "role": "repository analysis, evidence, proof-gate and engineering verification candidate",
@@ -370,6 +402,42 @@
       ],
       "mode": "CONTRACT_AND_TEST_ONLY",
       "output": "compatibility matrix, edge status and admission proposal"
+    },
+    {
+      "task_id": "TASK-FEDERATED-REPOSITORY-VERIFICATION-001",
+      "name": "Federated repository verification",
+      "description": "Run the central VAIXLNS workflow that checks out eight pinned repository candidates in isolated jobs, executes each repository's native tests, and collects one evidence receipt per repository.",
+      "agent_ids": [
+        "AG-002",
+        "AG-005",
+        "AG-006",
+        "AG-009",
+        "AG-010",
+        "AG-013"
+      ],
+      "repository_targets": [
+        "fisallllll280-code/VAIXLNS-unified",
+        "fisallllll280-code/vaixlns-core",
+        "fisallllll280-code/vaixlns-csd-kernel",
+        "fisallllll280-code/VX-runtime",
+        "fisallllll280-code/NEXENT",
+        "fisallllll280-code/vaixlns-nexent-vx",
+        "fisallllll280-code/NAXLNS",
+        "fisallllll280-code/vx-agents-fabric",
+        "fisallllll280-code/VAIXLNS"
+      ],
+      "mode": "CI_ONLY",
+      "output": "eight repository results, eight source-pinned receipts, and one combined federated-run evidence artifact",
+      "execution_workflow": {
+        "repository": "fisallllll280-code/VAIXLNS",
+        "workflow_file": ".github/workflows/federated-repository-execution.yml",
+        "ref": "main",
+        "dispatch_enabled": true,
+        "requires_merged_workflow": true,
+        "required_permission": "Actions: write",
+        "execution_manifest": "registry/federation/federated-repository-execution.v1.json",
+        "note": "The workflow tests source at immutable SHAs and never grants runtime or production authority."
+      }
     }
   ],
   "execution_contract": {
@@ -384,13 +452,16 @@
     "dispatch_requires": "-ConfirmExecution",
     "dispatch_behavior": "Only CI workflows with workflow_dispatch=true; checks current branch SHA equals pinned_sha before dispatch; no deploy/publish/write operations.",
     "github_cli_requirement": "gh authenticated with repository Actions write permission for each explicitly selected target.",
-    "limitations": "This catalog does not execute repository source locally and does not establish live runtime connectivity."
+    "limitations": "This catalog does not execute repository source locally and does not establish live runtime connectivity.",
+    "federation_execution_manifest": "registry/federation/federated-repository-execution.v1.json"
   },
   "evidence_notes": [
     "CI evidence records the exact repository SHA and run ID observed during catalog construction.",
     "VAIXLNS-unified latest full verification on main failed: one configuration assertion, while 398 tests passed.",
     "Green CI on NAXLNS does not resolve the VLNS↔NAXLNS identity mapping.",
     "NEXENT remains independent from VAIXLNS and is not treated as the NEXNET identity.",
-    "The 2026-10-09 connected repository snapshot contains 51 repositories; it is historical and is not a current audit of all repository contents."
+    "The 2026-10-09 connected repository snapshot contains 51 repositories; it is historical and is not a current audit of all repository contents.",
+    "The aggregate federated verification workflow is a single CI dispatch target; it runs the eight candidate repositories independently and collects receipts.",
+    "The experimental vaixlns-nexent-vx repository is tested separately and does not establish a live NEXENT/VX connection."
   ]
 }
