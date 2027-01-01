@@ -58,6 +58,23 @@ class GlobalEngineeringDiscoveryFabricTests(unittest.TestCase):
         data["system"]["parent"] = "GLOBAL"
         self.assertTrue(any("child subsystem" in error for error in validate(data, self.schema)))
 
+    def test_apple_is_registered_as_research_candidate_only(self):
+        candidates = [
+            item for item in self.data["candidate_interoperability_sources"]
+            if item["provider"] == "Apple"
+        ]
+        self.assertEqual(len(candidates), 1)
+        self.assertEqual(candidates[0]["integration_state"], "RESEARCH_CANDIDATE")
+        self.assertEqual(candidates[0]["relationship_state"], "NO_PARTNERSHIP_CLAIM")
+        self.assertTrue(candidates[0]["official_reference"].startswith("https://"))
+
+    def test_apple_candidate_does_not_claim_live_or_verified_integration(self):
+        candidates = [
+            item for item in self.data["candidate_interoperability_sources"]
+            if item["provider"] == "Apple"
+        ]
+        self.assertNotIn(candidates[0]["integration_state"], {"INTEGRATED", "VERIFIED", "LIVE_VERIFIED"})
+
 
 if __name__ == "__main__":
     unittest.main()

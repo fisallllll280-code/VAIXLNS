@@ -161,6 +161,13 @@
       "official_reference": "https://learn.microsoft.com/en-us/partner-center/announcements/2026-september",
       "integration_state": "FUTURE_BUSINESS_TRACK",
       "relationship_state": "NO_PARTNERSHIP_CLAIM"
+    },
+    {
+      "provider": "Apple",
+      "capability": "On-device foundation-model APIs, app intents and system automation, and Apple-platform intelligence experiences through documented developer frameworks.",
+      "official_reference": "https://developer.apple.com/apple-intelligence/",
+      "integration_state": "RESEARCH_CANDIDATE",
+      "relationship_state": "NO_PARTNERSHIP_CLAIM"
     }
   ],
   "lifecycle": ["PROPOSAL", "SPECIFIED", "IMPLEMENTED", "PARTIAL", "VERIFIED", "QUARANTINED", "SUPERSEDED"],
