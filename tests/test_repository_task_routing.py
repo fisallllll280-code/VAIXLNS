@@ -72,6 +72,7 @@ class RepositoryTaskRoutingTests(unittest.TestCase):
             for item in self.catalog["repositories"]
             if item["ci"]["workflow_dispatch"]
         }
+        self.assertIn("fisallllll280-code/VAIXLNS", dispatchable)
         self.assertIn("fisallllll280-code/VX-runtime", dispatchable)
         self.assertIn("fisallllll280-code/vaixlns-csd-kernel", dispatchable)
         self.assertIn("fisallllll280-code/NAXLNS", dispatchable)
