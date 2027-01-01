@@ -1,0 +1,72 @@
+{
+  "task_id": "VAIXLNS-APPLE-MACOS-PILOT-001",
+  "version": "1.0.0",
+  "objective": "Implement a minimal macOS-native, read-only VAIXLNS project-status pilot using App Intents and a deterministic local demo fixture, preserving VAIXLNS authority and the existing Apple integration gate.",
+  "base_branch": "main",
+  "base_commit": "61c52804aba33f4fbaac1c41f83bc86dfec4c805",
+  "working_branch": "feat/apple-macos-readonly-pilot",
+  "allowed_paths": [
+    ".claude/contracts/VAIXLNS-APPLE-MACOS-PILOT-001.json",
+    "apps/apple-macos-pilot/Package.swift",
+    "apps/apple-macos-pilot/Sources/VAIXLNSApplePilot/ProjectStatus.swift",
+    "apps/apple-macos-pilot/Tests/VAIXLNSApplePilotTests/ProjectStatusTests.swift",
+    "docs/integration/VAIXLNS_APPLE_MACOS_PILOT_V1.md",
+    ".github/workflows/apple-macos-pilot.yml"
+  ],
+  "forbidden_paths": [
+    "project.genome",
+    "docs/canonical/**",
+    "registry/**",
+    "schemas/**",
+    "secrets/**",
+    "deployment configuration"
+  ],
+  "forbidden_operations": [
+    "delete",
+    "rename",
+    "force-push",
+    "merge",
+    "deploy",
+    "publish",
+    "canonical promotion",
+    "credential creation or access",
+    "arbitrary shell execution",
+    "repository mutation from App Intents"
+  ],
+  "execution_limits": {
+    "max_execution_turns": 20,
+    "max_cost_usd": 4.5,
+    "cost_measurement": "UNKNOWN unless reliably reported",
+    "max_execution_seconds": 600
+  },
+  "acceptance_commands": [
+    "cd apps/apple-macos-pilot && swift test"
+  ],
+  "required_checks": [
+    "The pilot is a native Swift package and uses App Intents only for a fixed read-only status action.",
+    "The demo status source is deterministic fixture data and is explicitly labelled DEMO.",
+    "No arbitrary command, repository write, network mutation, deployment, purchase, or external communication capability is exposed.",
+    "The package contains no credentials, private data, or production endpoints.",
+    "Tests cover stable fixture output and safe, read-only semantics.",
+    "The macOS CI workflow runs swift test on a macOS runner with read-only repository permissions.",
+    "The documentation distinguishes source implementation, CI compilation, simulator/device validation, and live integration evidence.",
+    "Existing GEDF, Universal External Integration Gate, canonical authority, and historical records remain unchanged."
+  ],
+  "required_artifacts": [
+    "Swift package manifest",
+    "Read-only App Intents status capability",
+    "Deterministic unit tests",
+    "macOS GitHub Actions workflow",
+    "Pilot integration and validation document"
+  ],
+  "security_checks": [
+    "No credentials or secrets are requested, stored, or logged.",
+    "No arbitrary tool invocation or shell access is exposed.",
+    "App Intent returns only a bounded, non-sensitive demo fixture.",
+    "No network request or external side effect occurs.",
+    "Unsupported runtime or framework availability must fail safely."
+  ],
+  "rollback_recovery": "Close the pull request without merging if acceptance checks fail; preserve branch, commits, logs, and review evidence. Do not reset or delete the branch automatically.",
+  "independent_verification": "GitHub Actions build/test evidence plus independent review. CI success alone does not establish actual macOS device behavior, Apple Intelligence availability, signing, App Store readiness, or live VAIXLNS connectivity.",
+  "lifecycle": "CONTRACTED"
+}
