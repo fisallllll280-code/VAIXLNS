@@ -126,7 +126,9 @@
         "python -m unittest discover -s tests -v",
         "python naxlns_repository_analyzer.py . --output $RUNNER_TEMP/naxlns-repository-analysis.json",
         "validate schema_version and execution_performed=false"
-      ]
+      ],
+      "requires_secret": "VAIXLNS_FEDERATION_TOKEN",
+      "checkout_note": "Private repository: workflow requires a read-only fine-grained token scoped to this repository. If the secret is absent or lacks Contents: read, the job fails closed."
     },
     {
       "id": "VX-AGENTS-FABRIC",
