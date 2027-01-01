@@ -1,0 +1,64 @@
+{
+  "task_id": "VAIXLNS-ECOSYSTEM-APPLE-001",
+  "version": "1.0.0",
+  "objective": "Extend the existing VAIXLNS Global Engineering Discovery and Synthesis Fabric with an evidence-bound Apple Intelligence integration candidate and a provider-neutral adapter assessment, without creating a parallel ecosystem registry or claiming implementation/runtime verification.",
+  "base_branch": "main",
+  "working_branch": "feat/apple-intelligence-ecosystem-adapter",
+  "allowed_paths": [
+    ".claude/contracts/VAIXLNS-ECOSYSTEM-APPLE-001.json",
+    "docs/integration/APPLE_INTELLIGENCE_ADAPTER_ASSESSMENT_V1.md",
+    "registry/omega/proposals/global-engineering-discovery-fabric.v1.json",
+    "tests/test_global_engineering_discovery_fabric.py"
+  ],
+  "forbidden_paths": [
+    "project.genome",
+    "docs/canonical/**",
+    "registry/** except the exact proposal file above",
+    "schemas/**",
+    "secrets",
+    "deployment configuration"
+  ],
+  "forbidden_operations": [
+    "delete",
+    "rename",
+    "force-push",
+    "merge",
+    "deploy",
+    "publish",
+    "canonical promotion",
+    "credential creation or access"
+  ],
+  "execution_limits": {
+    "max_execution_turns": 20,
+    "max_cost_usd": 4.5,
+    "cost_measurement": "UNKNOWN unless reliably reported",
+    "max_execution_seconds": 600
+  },
+  "acceptance_commands": [
+    "python scripts/verify_external_integrations.py",
+    "python scripts/validate_global_engineering_discovery_fabric.py",
+    "python -m unittest tests.test_global_engineering_discovery_fabric -v"
+  ],
+  "required_checks": [
+    "Apple candidate uses official Apple developer documentation references only.",
+    "Provider-neutral contract and capability boundaries are explicit.",
+    "Model availability, OS/hardware eligibility, privacy behavior, and API limits are marked as requiring current documentation validation.",
+    "No Apple partnership, deployment, live connection, or verified runtime claim is made.",
+    "Existing GEDF identity, canonical authority, and prior records remain unchanged.",
+    "Tests cover Apple candidate presence and no-partnership/no-runtime status."
+  ],
+  "required_artifacts": [
+    "Apple integration assessment document",
+    "Updated GEDF candidate source record",
+    "Regression tests",
+    "GitHub Actions run evidence after PR creation"
+  ],
+  "security_checks": [
+    "No secrets or credentials are requested, stored, or logged.",
+    "External provider outputs remain untrusted input.",
+    "No external side effects or production endpoints are invoked."
+  ],
+  "rollback_recovery": "Close the draft PR without merging if acceptance checks fail; preserve the branch, commits, logs, and review evidence. Do not reset or delete the branch automatically.",
+  "independent_verification": "GitHub Actions checks and independent human review; if CI is unavailable or reviewer evidence is absent, status remains NOT_VERIFIED.",
+  "lifecycle": "CONTRACTED"
+}
