@@ -106,6 +106,7 @@ struct ControlCenterView: View {
     @State private var isRequestSheetPresented = false
     @State private var requestedOperation = ""
     @State private var requests: [ApprovalRequest] = []
+    @StateObject private var serverClient = InnovationServerClient()
 
     var body: some View {
         NavigationSplitView {
@@ -135,15 +136,15 @@ struct ControlCenterView: View {
             Group {
                 switch selection ?? .overview {
                 case .overview:
-                    OverviewView(requestCount: requests.count, onRequest: beginRequest)
+                    OverviewView(requestCount: requests.count, serverClient: serverClient, onRequest: beginRequest)
                 case .integrations:
-                    IntegrationsView(onRequest: beginRequest)
+                    IntegrationsView(serverClient: serverClient, onRequest: beginRequest)
                 case .authority:
                     AuthorityView(requests: requests, onRequest: beginRequest)
                 case .evidence:
-                    EvidenceView()
+                    EvidenceView(serverClient: serverClient)
                 case .settings:
-                    ConfigurationView()
+                    ConfigurationView(serverClient: serverClient)
                 }
             }
             .frame(minWidth: 680, minHeight: 560)
@@ -157,6 +158,7 @@ struct ControlCenterView: View {
                 isRequestSheetPresented = false
             }
         }
+        .task { await serverClient.refresh() }
     }
 
     private func beginRequest(_ operation: String) {
@@ -167,6 +169,7 @@ struct ControlCenterView: View {
 
 private struct OverviewView: View {
     let requestCount: Int
+    @ObservedObject var serverClient: InnovationServerClient
     let onRequest: (String) -> Void
 
     private let columns = [
@@ -194,8 +197,8 @@ private struct OverviewView: View {
                 LazyVGrid(columns: columns, spacing: 14) {
                     MetricCard(
                         title: "Runtime",
-                        value: "Not connected",
-                        detail: "No live VAIXLNS session",
+                        value: serverClient.isConnected ? "Connected" : "Not connected",
+                        detail: serverClient.connectionMessage,
                         symbol: "cpu",
                         tint: .orange
                     )
@@ -281,7 +284,48 @@ private struct MetricCard: View {
     }
 }
 
+private struct LocalServerPanel: View {
+    @ObservedObject var serverClient: InnovationServerClient
+
+    var body: some View {
+        GroupBox("Existing VAIXLNS local innovation server") {
+            VStack(alignment: .leading, spacing: 9) {
+                HStack {
+                    Label(
+                        serverClient.isConnected ? "Connected" : "Not connected",
+                        systemImage: serverClient.isConnected ? "checkmark.circle.fill" : "network.slash"
+                    )
+                    .font(.headline)
+                    Spacer()
+                    Button("Refresh") { Task { await serverClient.refresh() } }
+                        .disabled(serverClient.isRefreshing)
+                }
+                Text(serverClient.connectionMessage)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if let health = serverClient.health {
+                    Text("Queue: \(health.queueBackend) · External effects: \(health.externalEffects)")
+                        .font(.caption)
+                    Text("Allowlisted actions: \(health.actions.joined(separator: ", "))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    if let lastUpdated = serverClient.lastUpdated {
+                        Text("Last checked: \(lastUpdated.formatted(date: .abbreviated, time: .shortened))")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Text("Read-only connection to 127.0.0.1. The app does not submit jobs or trigger external effects.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
 private struct IntegrationsView: View {
+    @ObservedObject var serverClient: InnovationServerClient
     let onRequest: (String) -> Void
 
     var body: some View {
@@ -291,6 +335,7 @@ private struct IntegrationsView: View {
                     "Integrations",
                     subtitle: "Adapters are listed separately from live connection state."
                 )
+                LocalServerPanel(serverClient: serverClient)
 
                 ForEach(IntegrationRecord.catalog) { integration in
                     GroupBox {
@@ -389,6 +434,8 @@ private struct AuthorityView: View {
 }
 
 private struct EvidenceView: View {
+    @ObservedObject var serverClient: InnovationServerClient
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -408,7 +455,37 @@ private struct EvidenceView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
-                Label("No live runtime evidence is connected.", systemImage: "exclamationmark.triangle")
+                GroupBox("Live local job queue") {
+                    VStack(alignment: .leading, spacing: 10) {
+                        if serverClient.jobs.isEmpty {
+                            Text(serverClient.isConnected ? "No jobs returned by the local service." : "Connect to the local service to inspect its queue.")
+                                .foregroundStyle(.secondary)
+                        } else {
+                            ForEach(serverClient.jobs) { job in
+                                VStack(alignment: .leading, spacing: 4) {
+                                    HStack {
+                                        Text(job.action).font(.headline)
+                                        Spacer()
+                                        Text(job.state).font(.caption.weight(.semibold))
+                                    }
+                                    Text(job.jobId).font(.caption.monospaced()).foregroundStyle(.secondary)
+                                    Text("Result state is not independent verification.")
+                                        .font(.caption2).foregroundStyle(.secondary)
+                                }
+                                .padding(.vertical, 5)
+                            }
+                        }
+                        HStack {
+                            Text(serverClient.connectionMessage).font(.caption).foregroundStyle(.secondary)
+                            Spacer()
+                            Button("Refresh queue") { Task { await serverClient.refresh() } }
+                                .disabled(serverClient.isRefreshing)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+
+                Label("Live job completion is not proof of correctness or canonical acceptance.", systemImage: "exclamationmark.triangle")
                     .foregroundStyle(.orange)
                 Text("This view intentionally does not create proof records, promote candidates, or mark any integration as canonical.")
                     .font(.footnote)
@@ -420,6 +497,8 @@ private struct EvidenceView: View {
 }
 
 private struct ConfigurationView: View {
+    @ObservedObject var serverClient: InnovationServerClient
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -429,6 +508,8 @@ private struct ConfigurationView: View {
                 )
                 GroupBox("Connection state") {
                     VStack(alignment: .leading, spacing: 12) {
+                        policyRow("Local innovation server", "http://127.0.0.1:8765")
+                        policyRow("Local server status", serverClient.connectionMessage)
                         policyRow("Runtime endpoint", "Not configured")
                         policyRow("Authentication provider", "Not configured")
                         policyRow("Evidence store", "Not connected")
