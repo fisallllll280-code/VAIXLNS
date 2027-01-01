@@ -17,6 +17,7 @@ on:
       - "apps/apple-macos-pilot/**"
       - "docs/integration/VAIXLNS_APPLE_MACOS_PILOT_V1.md"
       - "docs/integration/VAIXLNS_APPLE_FOUNDATION_MODELS_VERIFICATION_V1.md"
+      - "docs/integration/VAIXLNS_MACOS_CONTROL_CENTER_V1.md"
       - ".claude/contracts/VAIXLNS-APPLE-MACOS-PILOT-001.json"
       - ".claude/contracts/VAIXLNS-APPLE-FOUNDATION-MODELS-VERIFY-001.json"
       - ".claude/contracts/VAIXLNS-MACOS-CONTROL-CENTER-001.json"
