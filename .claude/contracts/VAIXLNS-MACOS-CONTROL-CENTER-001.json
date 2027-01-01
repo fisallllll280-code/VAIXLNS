@@ -5,14 +5,20 @@
   "base_branch": "main",
   "base_commit": "a2f375b5f187a731accf4cd3e26b901b60e3ca3f",
   "working_branch": "feat/apple-foundation-models-verification",
-  "scope_note": "This contract records the additional control-center scope for review after implementation commits had already been added to the existing Apple verification branch. It is not represented as a pre-implementation contract. The user's explicit request to continue the VAIXLNS macOS interface is the task authorization; independent review must evaluate this scope and its evidence.",
+  "scope_note": "This contract records the additional control-center scope for review after implementation commits had already been added to the existing Apple verification branch. It is not represented as a pre-implementation contract. The user's explicit request to continue the VAIXLNS macOS interface is the task authorization; independent review must evaluate this scope and its evidence. A follow-up task-router integration extends the existing routing catalog and PowerShell dispatcher with a single aggregate CI route; the SwiftUI app bundles a generated catalog copy validated against the canonical registry. This remains CI-only and does not enable runtime edges.",
   "allowed_paths": [
     ".claude/contracts/VAIXLNS-MACOS-CONTROL-CENTER-001.json",
     ".github/workflows/apple-macos-pilot.yml",
     "apps/apple-macos-pilot/Package.swift",
     "apps/apple-macos-pilot/Sources/VAIXLNSControlCenter/**",
     "docs/integration/VAIXLNS_MACOS_CONTROL_CENTER_V1.md",
-    "scripts/package-macos-control-center.sh"
+    "scripts/package-macos-control-center.sh",
+    "registry/repository-task-routing.v1.json",
+    "apps/apple-macos-pilot/Sources/VAIXLNSControlCenter/Resources/repository-task-routing.v1.json",
+    "scripts/vaixlns-task.ps1",
+    "scripts/validate_task_routing_resource.py",
+    ".github/workflows/federated-repository-execution.yml",
+    "registry/federation/federated-repository-execution.v1.json"
   ],
   "forbidden_paths": [
     "project.genome",
@@ -57,7 +63,10 @@
     "Approval requests are session-only and do not authorize or execute operations.",
     "The unsigned development app bundle is created and uploaded as a CI artifact.",
     "No live Apple device, Shortcuts, Foundation Models inference, or external service capability is claimed without device evidence.",
-    "Existing canonical, registry, schema, and historical artifacts remain unchanged."
+    "Existing canonical, registry, schema, and historical artifacts remain unchanged.",
+    "The SwiftUI task router loads the bundled catalog through SwiftPM resources.",
+    "The bundled catalog is byte-identical to registry/repository-task-routing.v1.json.",
+    "The federated verification task dispatches one VAIXLNS aggregate workflow, not independent unreviewed repository mutations."
   ],
   "security_checks": [
     "No credentials or secrets are requested, stored, or logged.",
