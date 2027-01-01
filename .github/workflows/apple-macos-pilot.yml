@@ -1,11 +1,21 @@
 name: Apple macOS Read-only Pilot
 
 on:
+  push:
+    branches:
+      - feat/apple-foundation-models-verification
+    paths:
+      - "apps/apple-macos-pilot/**"
+      - ".claude/contracts/VAIXLNS-APPLE-FOUNDATION-MODELS-VERIFY-001.json"
+      - "docs/integration/VAIXLNS_APPLE_FOUNDATION_MODELS_VERIFICATION_V1.md"
+      - ".github/workflows/apple-macos-pilot.yml"
   pull_request:
     paths:
       - "apps/apple-macos-pilot/**"
       - "docs/integration/VAIXLNS_APPLE_MACOS_PILOT_V1.md"
+      - "docs/integration/VAIXLNS_APPLE_FOUNDATION_MODELS_VERIFICATION_V1.md"
       - ".claude/contracts/VAIXLNS-APPLE-MACOS-PILOT-001.json"
+      - ".claude/contracts/VAIXLNS-APPLE-FOUNDATION-MODELS-VERIFY-001.json"
       - ".github/workflows/apple-macos-pilot.yml"
   workflow_dispatch:
 
