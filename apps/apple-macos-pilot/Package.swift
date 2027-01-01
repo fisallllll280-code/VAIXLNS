@@ -23,7 +23,10 @@ let package = Package(
         ),
         .executableTarget(
             name: "VAIXLNSControlCenter",
-            dependencies: ["VAIXLNSApplePilot"]
+            dependencies: ["VAIXLNSApplePilot"],
+            resources: [
+                .process("Resources")
+            ]
         ),
         .testTarget(
             name: "VAIXLNSApplePilotTests",
