@@ -592,7 +592,7 @@ jobs:
               "receipt_count": len(records),
           }
           out = Path(os.environ["RUNNER_TEMP"]) / "federated-run-evidence.json"
-          out.write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\\n", encoding="utf-8")
+          out.write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
           print(f"assembled_receipts={len(records)}")
           PY
       - uses: actions/upload-artifact@v4
