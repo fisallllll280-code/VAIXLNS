@@ -32,7 +32,7 @@ The workflow currently covers eight repository surfaces:
 | `NAXLNS` | Repository analysis and conformance | Syntax, unit tests, static-analysis schema smoke; private checkout requires a read-only `VAIXLNS_FEDERATION_TOKEN` secret |
 | `vx-agents-fabric` | Specialist-agent orchestration | Native unit tests |
 
-Each job is independent. A failure in one repository does not prevent the remaining repositories from being tested. The final summary fails if any required job fails or is skipped.
+Each job is independent. A failure in one repository does not prevent the remaining repositories from being tested. Every job emits a repository receipt containing the pinned SHA, run URL, job status, and timestamp; the summary job combines them into the `vaixlns-federated-run-evidence` artifact. The final summary fails if any required job fails or is skipped.
 
 ## Coverage of the 51-repository inventory
 
