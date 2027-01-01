@@ -15,6 +15,7 @@ struct VAIXLNSControlCenterApp: App {
 private enum ControlSection: String, CaseIterable, Identifiable {
     case overview
     case integrations
+    case taskRouter
     case authority
     case evidence
     case settings
@@ -25,6 +26,7 @@ private enum ControlSection: String, CaseIterable, Identifiable {
         switch self {
         case .overview: return "Overview"
         case .integrations: return "Integrations"
+        case .taskRouter: return "Task router"
         case .authority: return "Authority & approvals"
         case .evidence: return "Evidence ledger"
         case .settings: return "Configuration"
@@ -35,6 +37,7 @@ private enum ControlSection: String, CaseIterable, Identifiable {
         switch self {
         case .overview: return "square.grid.2x2"
         case .integrations: return "point.3.connected.trianglepath.dotted"
+        case .taskRouter: return "arrow.triangle.branch"
         case .authority: return "checkmark.shield"
         case .evidence: return "doc.text.magnifyingglass"
         case .settings: return "slider.horizontal.3"
@@ -139,6 +142,8 @@ struct ControlCenterView: View {
                     OverviewView(requestCount: requests.count, serverClient: serverClient, onRequest: beginRequest)
                 case .integrations:
                     IntegrationsView(serverClient: serverClient, onRequest: beginRequest)
+                case .taskRouter:
+                    RepositoryTaskRoutingView()
                 case .authority:
                     AuthorityView(requests: requests, onRequest: beginRequest)
                 case .evidence:
