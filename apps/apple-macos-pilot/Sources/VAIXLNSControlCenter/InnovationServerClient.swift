@@ -102,7 +102,7 @@ final class InnovationServerClient: ObservableObject {
             throw URLError(.badServerResponse)
         }
         guard (200...299).contains(http.statusCode) else {
-            throw URLError(.init(rawValue: http.statusCode))
+            throw URLError(.badServerResponse)
         }
         return data
     }
