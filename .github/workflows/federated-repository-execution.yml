@@ -8,6 +8,8 @@ on:
     branches: ["main"]
     paths:
       - "registry/federation/federated-repository-execution.v1.json"
+      - "registry/federation/federated-task-routing.v1.json"
+      - "docs/federation/FEDERATED_REPOSITORY_EXECUTION_V1.md"
       - ".github/workflows/federated-repository-execution.yml"
   push:
     branches: ["main"]
