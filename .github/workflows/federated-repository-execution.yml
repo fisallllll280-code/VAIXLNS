@@ -9,6 +9,8 @@ on:
     paths:
       - "registry/federation/federated-repository-execution.v1.json"
       - "registry/federation/federated-task-routing.v1.json"
+      - "registry/repository-task-routing.v1.json"
+      - "scripts/vaixlns-task.ps1"
       - "docs/federation/FEDERATED_REPOSITORY_EXECUTION_V1.md"
       - "scripts/run-federation-verification.ps1"
       - "scripts/run-federation-verification.sh"
