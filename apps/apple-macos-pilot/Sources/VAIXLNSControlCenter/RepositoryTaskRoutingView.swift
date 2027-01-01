@@ -14,6 +14,7 @@ private struct RepositoryTaskDefinition: Decodable, Identifiable {
     let repositoryTargets: [String]
     let mode: String
     let output: String
+    let executionWorkflow: RepositoryTaskExecutionWorkflow?
 
     var id: String { taskId }
 
@@ -25,6 +26,29 @@ private struct RepositoryTaskDefinition: Decodable, Identifiable {
         case repositoryTargets = "repository_targets"
         case mode
         case output
+        case executionWorkflow = "execution_workflow"
+    }
+}
+
+private struct RepositoryTaskExecutionWorkflow: Decodable {
+    let repository: String
+    let workflowFile: String
+    let ref: String
+    let dispatchEnabled: Bool
+    let requiresMergedWorkflow: Bool
+    let requiredPermission: String
+    let executionManifest: String
+    let note: String
+
+    enum CodingKeys: String, CodingKey {
+        case repository
+        case workflowFile = "workflow_file"
+        case ref
+        case dispatchEnabled = "dispatch_enabled"
+        case requiresMergedWorkflow = "requires_merged_workflow"
+        case requiredPermission = "required_permission"
+        case executionManifest = "execution_manifest"
+        case note
     }
 }
 
@@ -186,6 +210,32 @@ struct RepositoryTaskRoutingView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
+                if let execution = task.executionWorkflow {
+                    GroupBox("Aggregated execution workflow") {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(execution.repository)
+                                .font(.headline)
+                            Text(execution.workflowFile)
+                                .font(.caption.monospaced())
+                            Text("Ref: \(execution.ref) · Dispatch: \(execution.dispatchEnabled ? "enabled" : "disabled")")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Text("Requires merged workflow: \(execution.requiresMergedWorkflow ? "yes" : "no") · Permission: \(execution.requiredPermission)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Text(execution.note)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Link(
+                                "Open federated verification workflow",
+                                destination: URL(string: "https://github.com/fisallllll280-code/VAIXLNS/actions/workflows/federated-repository-execution.yml")!
+                            )
+                            .font(.callout.weight(.medium))
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+
                 GroupBox("Expected output") {
                     Text(task.output)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -259,7 +309,7 @@ struct RepositoryTaskRoutingView: View {
     private func loadCatalog() {
         guard catalog == nil else { return }
 
-        let bundled = Bundle.main.url(
+        let bundled = Bundle.module.url(
             forResource: "repository-task-routing.v1",
             withExtension: "json"
         )
