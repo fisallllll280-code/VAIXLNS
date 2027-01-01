@@ -40,9 +40,9 @@ The source inventory snapshot records 51 repositories. This execution plan selec
 
 ## Task routing
 
-The machine-readable route table is `registry/federation/federated-task-routing.v1.json`. The execution pins and test commands are in `registry/federation/federated-repository-execution.v1.json`.
+The existing `registry/repository-task-routing.v1.json` remains the single task-definition source of truth (extended in PR #228). `registry/federation/federated-task-routing.v1.json` is only a supplemental crosswalk from those existing task IDs to the isolated execution lanes; it does not redefine tasks. The execution pins and test commands are in `registry/federation/federated-repository-execution.v1.json`.
 
-Default task path:
+Default task path (task definitions are selected from the existing repository task catalog):
 
 1. NEXENT — research/discovery.
 2. NAXLNS — repository and claim audit.
