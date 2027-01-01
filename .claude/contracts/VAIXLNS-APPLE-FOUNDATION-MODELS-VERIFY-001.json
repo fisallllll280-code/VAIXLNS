@@ -1,0 +1,57 @@
+{
+  "task_id": "VAIXLNS-APPLE-FOUNDATION-MODELS-VERIFY-001",
+  "version": "1.0.0",
+  "objective": "Add repeatable macOS CI verification for the existing guarded Apple Foundation Models adapter without claiming device-level model availability or granting execution authority.",
+  "base_branch": "main",
+  "working_branch": "feat/apple-foundation-models-verification",
+  "allowed_paths": [
+    ".claude/contracts/VAIXLNS-APPLE-FOUNDATION-MODELS-VERIFY-001.json",
+    ".github/workflows/apple-macos-pilot.yml",
+    "apps/apple-macos-pilot/Tests/VAIXLNSApplePilotTests/AppleFoundationModelsAdapterTests.swift",
+    "docs/integration/VAIXLNS_APPLE_FOUNDATION_MODELS_VERIFICATION_V1.md"
+  ],
+  "forbidden_paths": [
+    "project.genome",
+    "docs/canonical/**",
+    "registry/**",
+    "schemas/**",
+    "secrets/**",
+    "deployment configuration"
+  ],
+  "forbidden_operations": [
+    "delete",
+    "rename",
+    "force-push",
+    "merge",
+    "deploy",
+    "publish",
+    "canonical promotion",
+    "credential creation or access",
+    "arbitrary shell execution",
+    "network calls from the adapter",
+    "model tool registration",
+    "repository mutation from App Intents"
+  ],
+  "acceptance_commands": [
+    "cd apps/apple-macos-pilot && swift test"
+  ],
+  "required_checks": [
+    "A push to the dedicated verification branch triggers the macOS workflow.",
+    "The Foundation Models adapter availability API is compile-checked when the SDK provides FoundationModels.",
+    "Tests do not assume Apple Intelligence is enabled or available on the CI host.",
+    "No inference request, private-cloud entitlement, network call, or user/repository data is used by CI.",
+    "Existing App Intents and demo fixture regression tests continue to run.",
+    "The documentation distinguishes compilation, test execution, model availability, device validation, and live integration.",
+    "Existing GEDF, Universal External Integration Gate, canonical authority, and historical records remain unchanged."
+  ],
+  "security_checks": [
+    "No credentials or secrets are requested, stored, or logged.",
+    "The model adapter remains advisory-only and has no tools or execution authority.",
+    "Only the deterministic demo fixture is supplied to the model adapter.",
+    "No network request or external side effect occurs.",
+    "Unavailable framework or model state fails safely."
+  ],
+  "rollback_recovery": "Close the pull request without merging if acceptance checks fail; preserve branch, commits, logs, and review evidence. Do not reset or delete the branch automatically.",
+  "independent_verification": "GitHub Actions macOS runner evidence plus independent review. CI compilation does not establish Apple Intelligence availability or successful inference on a physical Mac.",
+  "lifecycle": "CONTRACTED"
+}
