@@ -50,7 +50,50 @@
     ],
     "rule": "Do not present entries marked cursor=never as Cursor-compatible. Verify plugin manifests and current client requirements before any future enablement."
   },
-  "reviewed_candidates": [
+  "notable_external_integrations": {
+    "github": {
+      "source_path": "third_party/github",
+      "observed_endpoint": "https://api.githubcopilot.com/mcp/",
+      "auth_variable": "GITHUB_PERSONAL_ACCESS_TOKEN",
+      "status": "NOT_CONNECTED",
+      "blocker": "Requires a separately configured token and explicit least-privilege scope review. Existing ChatGPT GitHub connection is not copied into Cursor."
+    },
+    "gmail": {
+      "source_path": "third_party/gmail",
+      "observed_endpoint": "https://gmailmcp.googleapis.com/mcp/v1",
+      "status": "NOT_CONNECTED",
+      "blocker": "Personal account data integration; not enabled or authorized by this catalog task."
+    },
+    "salesforce": {
+      "source_path": "third_party/salesforce",
+      "observed_endpoint": "${SALESFORCE_MCP_URL}",
+      "required_variables": [
+        "SALESFORCE_MCP_URL",
+        "CLIENT_ID"
+      ],
+      "observed_scopes": [
+        "mcp_api",
+        "refresh_token"
+      ],
+      "status": "NOT_CONNECTED",
+      "blocker": "Requires separately provisioned app credentials and explicit organization-owner approval; no credentials are created or stored."
+    },
+    "playwright": {
+      "source_path": "third_party/playwright",
+      "launch_command": "npx -y @playwright/mcp@latest",
+      "status": "NOT_CONNECTED",
+      "blocker": "Dynamic latest package execution is a supply-chain risk; pin and review package version before any future use."
+    }
+  },
+  "lifecycle": {
+    "catalog": "OBSERVED",
+    "local_importer": "PROPOSED_ON_FEATURE_BRANCH",
+    "plugin_installation": "NOT_AUTHORIZED",
+    "third_party_accounts": "NOT_CONNECTED",
+    "independent_verification": "NOT_RUN",
+    "canonical_admission": "NOT_ADMITTED"
+  },
+  "candidate_shortlist": [
     {
       "name": "cursor-team-kit",
       "source": "cursor-team-kit",
@@ -191,48 +234,5 @@
         "Review commands and model/tool access before use."
       ]
     }
-  ],
-  "notable_external_integrations": {
-    "github": {
-      "source_path": "third_party/github",
-      "observed_endpoint": "https://api.githubcopilot.com/mcp/",
-      "auth_variable": "GITHUB_PERSONAL_ACCESS_TOKEN",
-      "status": "NOT_CONNECTED",
-      "blocker": "Requires a separately configured token and explicit least-privilege scope review. Existing ChatGPT GitHub connection is not copied into Cursor."
-    },
-    "gmail": {
-      "source_path": "third_party/gmail",
-      "observed_endpoint": "https://gmailmcp.googleapis.com/mcp/v1",
-      "status": "NOT_CONNECTED",
-      "blocker": "Personal account data integration; not enabled or authorized by this catalog task."
-    },
-    "salesforce": {
-      "source_path": "third_party/salesforce",
-      "observed_endpoint": "${SALESFORCE_MCP_URL}",
-      "required_variables": [
-        "SALESFORCE_MCP_URL",
-        "CLIENT_ID"
-      ],
-      "observed_scopes": [
-        "mcp_api",
-        "refresh_token"
-      ],
-      "status": "NOT_CONNECTED",
-      "blocker": "Requires separately provisioned app credentials and explicit organization-owner approval; no credentials are created or stored."
-    },
-    "playwright": {
-      "source_path": "third_party/playwright",
-      "launch_command": "npx -y @playwright/mcp@latest",
-      "status": "NOT_CONNECTED",
-      "blocker": "Dynamic latest package execution is a supply-chain risk; pin and review package version before any future use."
-    }
-  },
-  "lifecycle": {
-    "catalog": "OBSERVED",
-    "local_importer": "PROPOSED_ON_FEATURE_BRANCH",
-    "plugin_installation": "NOT_AUTHORIZED",
-    "third_party_accounts": "NOT_CONNECTED",
-    "independent_verification": "NOT_RUN",
-    "canonical_admission": "NOT_ADMITTED"
-  }
+  ]
 }
