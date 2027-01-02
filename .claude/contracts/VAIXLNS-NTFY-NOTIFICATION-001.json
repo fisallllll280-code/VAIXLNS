@@ -1,0 +1,83 @@
+{
+  "task_id": "VAIXLNS-NTFY-NOTIFICATION-001",
+  "version": "1.0.0",
+  "objective": "Add a provider-neutral, fail-closed ntfy outbound notification adapter to VAIXLNS as an experimental integration. The adapter may publish only explicitly approved notification events to configured, allowlisted topics; it must never execute tasks, grant authority, change canonical state, or claim device delivery.",
+  "base_branch": "Vmain",
+  "base_revision": "a2f375b5f187a731accf4cd3e26b901b60e3ca3f",
+  "working_branch": "feat/ntfy-notification-gateway-001",
+  "allowed_paths": [
+    ".claude/contracts/VAIXLNS-NTFY-NOTIFICATION-001.json",
+    "docs/integration/NTFY_NOTIFICATION_GATEWAY_V1.md",
+    "schemas/ntfy-notification-envelope.v1.schema.json",
+    "registry/ntfy_notification_provider.v1.json",
+    "scripts/ntfy_notification_adapter.py",
+    "tests/test_ntfy_notification_adapter.py"
+  ],
+  "forbidden_paths": [
+    "project.genome",
+    "docs/canonical/**",
+    "docs/indexes/**",
+    "registry/** except registry/ntfy_notification_provider.v1.json",
+    "schemas/** except schemas/ntfy-notification-envelope.v1.schema.json",
+    ".github/workflows/**",
+    ".claude/rules/**",
+    "secrets",
+    "deployment configuration",
+    "README.md"
+  ],
+  "forbidden_operations": [
+    "delete",
+    "rename",
+    "force-push",
+    "merge",
+    "deploy",
+    "publish external content",
+    "send live notifications during development or tests",
+    "modify protected or canonical state",
+    "create or access credentials",
+    "change repository permissions",
+    "enable automatic task execution"
+  ],
+  "execution_limits": {
+    "max_execution_turns": 20,
+    "max_cost_usd": 4.5,
+    "cost_measurement": "UNKNOWN unless reliably reported",
+    "max_execution_seconds": 600
+  },
+  "acceptance_commands": [
+    "python -m unittest tests.test_ntfy_notification_adapter -v",
+    "python -m json.tool schemas/ntfy-notification-envelope.v1.schema.json",
+    "python -m json.tool registry/ntfy_notification_provider.v1.json"
+  ],
+  "required_checks": [
+    "No network request occurs at import time or during unit tests.",
+    "The adapter accepts only a configured HTTPS ntfy endpoint; HTTP is allowed only for explicitly opted-in loopback tests.",
+    "Publishing requires an explicit policy decision bound to the notification event and allowlisted topic.",
+    "Bearer credentials are read only from an environment variable and never appear in logs or receipts.",
+    "The adapter rejects redirects, malformed topics, unallowlisted topics, invalid priorities, oversized messages, malformed events, and denied or mismatched policy decisions.",
+    "The adapter uses only the documented ntfy HTTP publish interface and does not vendor ntfy source code.",
+    "A successful HTTP response is described only as accepted by the ntfy server, never as delivered to a device.",
+    "No attachments, inbound commands, task execution, authority grant, canonical write, or autonomous retry behavior is included.",
+    "Tests use mocks only and never send live notifications.",
+    "All new artifacts remain experimental and NOT_CONNECTED until separately configured and independently verified."
+  ],
+  "required_artifacts": [
+    "Machine-readable notification envelope schema",
+    "Provider registry entry with NOT_CONFIGURED status",
+    "Fail-closed Python HTTP adapter",
+    "Unit tests covering positive and negative paths without network access",
+    "Integration contract and setup/security notes",
+    "GitHub Actions evidence if a draft PR is later authorized"
+  ],
+  "security_checks": [
+    "No secrets or credentials are requested, stored, or logged.",
+    "Use a private/self-hosted ntfy endpoint with HTTPS for any future real deployment; public topics must not carry confidential data.",
+    "No external endpoint is invoked by tests or CI.",
+    "No automatic retry; caller must use an event ledger and deduplication policy.",
+    "Notification content is data only and cannot alter execution policy.",
+    "Fail closed on missing configuration, missing approval, invalid scope, schema mismatch, or unallowlisted topic."
+  ],
+  "rollback_recovery": "If checks fail, preserve the branch and all evidence; do not reset or delete it. A draft PR may be closed only after explicit approval. No merge or deployment is permitted by this contract.",
+  "independent_verification": "GitHub Actions tests plus independent human review of the branch diff and policy boundary. If CI or independent review is unavailable, status remains NOT_VERIFIED.",
+  "lifecycle": "CONTRACTED"
+}
