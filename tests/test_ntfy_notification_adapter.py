@@ -82,6 +82,21 @@ class NotificationValidationTests(unittest.TestCase):
         value["event_type"] = "execute_command"
         self.assertIn("UNSUPPORTED_EVENT_TYPE", validate_notification(value))
 
+    def test_unhashable_event_type_is_rejected_without_crashing(self):
+        value = event()
+        value["event_type"] = ["ci_status"]
+        self.assertIn("UNSUPPORTED_EVENT_TYPE", validate_notification(value))
+
+    def test_unhashable_tags_are_rejected_without_crashing(self):
+        value = event()
+        value["tags"] = [{"tag": "ci"}]
+        self.assertIn("INVALID_TAGS", validate_notification(value))
+
+    def test_unexpected_fields_are_rejected(self):
+        value = event()
+        value["execute"] = True
+        self.assertIn("UNEXPECTED_FIELDS", validate_notification(value))
+
     def test_invalid_priority_is_rejected(self):
         value = event()
         value["priority"] = True
