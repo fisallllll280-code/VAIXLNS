@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0",
+  "source_id": "CURSOR_OFFICIAL_PLUGIN_MARKETPLACE",
+  "source": {
+    "repository": "https://github.com/cursor/plugins",
+    "marketplace_url": "https://github.com/cursor/plugins/blob/main/.cursor-plugin/marketplace.json",
+    "branch": "main",
+    "observed_commit": "6806285baa693aa11896f68bdb9b1d12d54ff779",
+    "marketplace_path": ".cursor-plugin/marketplace.json",
+    "license": "MIT",
+    "source_access": "READ_ONLY",
+    "upstream_modification": "NOT_AUTHORIZED"
+  },
+  "observed_snapshot": {
+    "observed_at_utc": "2027-01-02",
+    "manifest_entry_count": 648,
+    "cursor_explicitly_unsupported_count": 9,
+    "cursor_minimum_version_entries": 1,
+    "note": "Counts are from the fetched upstream marketplace manifest at the observed revision; they are not a guarantee of current availability or runtime compatibility."
+  },
+  "integration_mode": "METADATA_CATALOG_ONLY",
+  "default_policy": {
+    "installation": "DENY",
+    "execution": "DENY",
+    "account_connection": "DENY",
+    "credential_creation": "DENY",
+    "external_write_actions": "DENY",
+    "autonomous_execution": "DENY",
+    "approval": "EXPLICIT_PER_PLUGIN_AND_ACCOUNT",
+    "required_review": "SOURCE_AND_SCOPE_REVIEW",
+    "default_permission": "READ_ONLY_WHERE_AVAILABLE"
+  },
+  "compatibility": {
+    "cursor_unsupported_plugins": [
+      "finance",
+      "x-money",
+      "shopify-store",
+      "tailscale",
+      "gopuff",
+      "onepay",
+      "crimson-health",
+      "expedia",
+      "walmart"
+    ],
+    "cursor_minimum_version_entries": [
+      {
+        "name": "questrade",
+        "minimum_version": "3.13.0"
+      }
+    ],
+    "rule": "Do not present entries marked cursor=never as Cursor-compatible. Verify plugin manifests and current client requirements before any future enablement."
+  },
+  "reviewed_candidates": [
+    {
+      "name": "cursor-team-kit",
+      "source": "cursor-team-kit",
+      "category": "engineering_workflow",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Team workflows for CI, code review, shipping, local automation, and verification.",
+      "risk_notes": [
+        "May include automation or local actions; inspect files and scopes before use."
+      ]
+    },
+    {
+      "name": "thermos",
+      "source": "thermos",
+      "category": "engineering_review",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Branch review and security/correctness audit workflows.",
+      "risk_notes": [
+        "Review all commands and optional merge-related flows; no merge authority granted."
+      ]
+    },
+    {
+      "name": "agent-compatibility",
+      "source": "agent-compatibility",
+      "category": "repository_validation",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Repository compatibility scans and agent startup/validation audits.",
+      "risk_notes": [
+        "Inspect commands and repository read/write scope before use."
+      ]
+    },
+    {
+      "name": "cli-for-agent",
+      "source": "cli-for-agent",
+      "category": "developer_tooling",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Patterns for agent-friendly CLI design, dry-run, idempotency, and error handling.",
+      "risk_notes": [
+        "Documentation and scripts still require source review."
+      ]
+    },
+    {
+      "name": "pr-review-canvas",
+      "source": "pr-review-canvas",
+      "category": "pull_request_review",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Visual review of pull-request diffs grouped by importance.",
+      "risk_notes": [
+        "Review repository permissions; review-only mode preferred."
+      ]
+    },
+    {
+      "name": "docs-canvas",
+      "source": "docs-canvas",
+      "category": "documentation",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Navigable documentation visualization.",
+      "risk_notes": [
+        "No account connection required by this catalog entry."
+      ]
+    },
+    {
+      "name": "cursor-sdk",
+      "source": "cursor-sdk",
+      "category": "developer_tooling",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Build apps, scripts, and automations with the Cursor TypeScript SDK.",
+      "risk_notes": [
+        "Review SDK permissions and generated code before execution."
+      ]
+    },
+    {
+      "name": "orchestrate",
+      "source": "orchestrate",
+      "category": "agent_orchestration",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Parallel agent workflows with planners, workers, verifiers, and handoffs.",
+      "risk_notes": [
+        "No autonomous execution authority; all workers must remain policy-gated."
+      ]
+    },
+    {
+      "name": "advisor",
+      "source": "advisor",
+      "category": "engineering_review",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Consult a stronger model for major decisions and difficult engineering tasks.",
+      "risk_notes": [
+        "Model output is advisory and never an authority decision."
+      ]
+    },
+    {
+      "name": "create-plugin",
+      "source": "create-plugin",
+      "category": "plugin_development",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Scaffold and validate agent plugins.",
+      "risk_notes": [
+        "Generated plugin code must pass independent review."
+      ]
+    },
+    {
+      "name": "ralph-loop",
+      "source": "ralph-loop",
+      "category": "agent_workflow",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Iterative agent workflow pattern.",
+      "risk_notes": [
+        "Bound iteration count, budget, and write scope before execution."
+      ]
+    },
+    {
+      "name": "continual-learning",
+      "source": "continual-learning",
+      "category": "agent_memory",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Transcript-driven updates to AGENTS.md using selected high-signal notes.",
+      "risk_notes": [
+        "Memory writes require explicit review; do not ingest private conversation data automatically."
+      ]
+    },
+    {
+      "name": "pstack",
+      "source": "pstack",
+      "category": "engineering_harness",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Structured engineering workflows and quality checks.",
+      "risk_notes": [
+        "Review hooks and scripts before execution."
+      ]
+    },
+    {
+      "name": "dyl-stack",
+      "source": "dyl-stack",
+      "category": "engineering_harness",
+      "status": "DISCOVERED_REQUIRES_REVIEW",
+      "description": "Engineering workflow patterns with root-cause analysis and review.",
+      "risk_notes": [
+        "Review commands and model/tool access before use."
+      ]
+    }
+  ],
+  "notable_external_integrations": {
+    "github": {
+      "source_path": "third_party/github",
+      "observed_endpoint": "https://api.githubcopilot.com/mcp/",
+      "auth_variable": "GITHUB_PERSONAL_ACCESS_TOKEN",
+      "status": "NOT_CONNECTED",
+      "blocker": "Requires a separately configured token and explicit least-privilege scope review. Existing ChatGPT GitHub connection is not copied into Cursor."
+    },
+    "gmail": {
+      "source_path": "third_party/gmail",
+      "observed_endpoint": "https://gmailmcp.googleapis.com/mcp/v1",
+      "status": "NOT_CONNECTED",
+      "blocker": "Personal account data integration; not enabled or authorized by this catalog task."
+    },
+    "salesforce": {
+      "source_path": "third_party/salesforce",
+      "observed_endpoint": "${SALESFORCE_MCP_URL}",
+      "required_variables": [
+        "SALESFORCE_MCP_URL",
+        "CLIENT_ID"
+      ],
+      "observed_scopes": [
+        "mcp_api",
+        "refresh_token"
+      ],
+      "status": "NOT_CONNECTED",
+      "blocker": "Requires separately provisioned app credentials and explicit organization-owner approval; no credentials are created or stored."
+    },
+    "playwright": {
+      "source_path": "third_party/playwright",
+      "launch_command": "npx -y @playwright/mcp@latest",
+      "status": "NOT_CONNECTED",
+      "blocker": "Dynamic latest package execution is a supply-chain risk; pin and review package version before any future use."
+    }
+  },
+  "lifecycle": {
+    "catalog": "OBSERVED",
+    "local_importer": "PROPOSED_ON_FEATURE_BRANCH",
+    "plugin_installation": "NOT_AUTHORIZED",
+    "third_party_accounts": "NOT_CONNECTED",
+    "independent_verification": "NOT_RUN",
+    "canonical_admission": "NOT_ADMITTED"
+  }
+}
