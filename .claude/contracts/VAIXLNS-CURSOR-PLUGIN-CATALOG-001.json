@@ -62,7 +62,7 @@
     "Catalog importer accepts a local marketplace JSON document only and performs no network requests.",
     "The validator rejects malformed marketplace documents, duplicate plugin names, unsafe source paths, missing names, and invalid source metadata.",
     "Imported entries are metadata only and never trigger plugin installation or execution.",
-    "Only a small reviewed software-engineering shortlist is marked REVIEWED_CANDIDATE; all other marketplace entries remain DISCOVERED_NOT_REVIEWED or omitted.",
+    "Only a small software-engineering candidate shortlist is recorded; every candidate remains DISCOVERED_REQUIRES_REVIEW and all other marketplace entries are omitted.",
     "No credentials, tokens, OAuth grants, account data, email, contact, financial, health, or other personal data are accessed.",
     "The official GitHub MCP plugin is documented as an external MCP endpoint requiring a separately configured token; no token is copied or created.",
     "No plugin marked cursor client unsupported is recommended as Cursor-compatible.",
