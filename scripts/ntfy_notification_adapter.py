@@ -50,12 +50,15 @@ def validate_notification(notification: Any) -> list[str]:
     if missing:
         return ["MISSING_FIELDS:" + ",".join(missing)]
     errors: list[str] = []
+    if set(notification) - required:
+        errors.append("UNEXPECTED_FIELDS")
     if notification.get("schema_version") != "vaixlns.ntfy.notification.v1":
         errors.append("UNSUPPORTED_SCHEMA_VERSION")
     event_id = notification.get("event_id")
     if not isinstance(event_id, str) or not EVENT_ID_RE.fullmatch(event_id):
         errors.append("INVALID_EVENT_ID")
-    if notification.get("event_type") not in EVENT_TYPES:
+    event_type = notification.get("event_type")
+    if not isinstance(event_type, str) or event_type not in EVENT_TYPES:
         errors.append("UNSUPPORTED_EVENT_TYPE")
     topic = notification.get("topic")
     if not isinstance(topic, str) or not TOPIC_RE.fullmatch(topic):
@@ -77,13 +80,11 @@ def validate_notification(notification: Any) -> list[str]:
     if isinstance(priority, bool) or not isinstance(priority, int) or not 1 <= priority <= 5:
         errors.append("INVALID_PRIORITY")
     tags = notification.get("tags")
-    if (
-        not isinstance(tags, list)
-        or len(tags) > 5
-        or len(set(tags)) != len(tags) if isinstance(tags, list) and all(isinstance(x, str) for x in tags) else True
-    ):
+    if not isinstance(tags, list) or len(tags) > 5:
         errors.append("INVALID_TAGS")
     elif any(not isinstance(tag, str) or not TAG_RE.fullmatch(tag) for tag in tags):
+        errors.append("INVALID_TAGS")
+    elif len(set(tags)) != len(tags):
         errors.append("INVALID_TAGS")
     return errors
 
@@ -178,12 +179,14 @@ def publish_notification(
     try:
         with opener.open(request, timeout=timeout) as response:
             status = response.getcode()
-            response.read(MAX_RESPONSE_BYTES + 1)
+            response_body = response.read(MAX_RESPONSE_BYTES + 1)
     except HTTPError as exc:
         raise NotificationError("NTFY_HTTP_ERROR:" + str(exc.code)) from exc
     except (URLError, TimeoutError, OSError, ValueError) as exc:
         raise NotificationError("NTFY_TRANSPORT_ERROR:" + type(exc).__name__) from exc
 
+    if len(response_body) > MAX_RESPONSE_BYTES:
+        raise NotificationError("NTFY_RESPONSE_TOO_LARGE")
     if not isinstance(status, int) or not 200 <= status < 300:
         raise NotificationError("NTFY_UNEXPECTED_HTTP_STATUS")
     return {
