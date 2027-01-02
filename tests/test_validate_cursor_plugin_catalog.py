@@ -54,6 +54,18 @@ class MarketplaceValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(CatalogValidationError, "UNSAFE_PLUGIN_SOURCE"):
             validate_marketplace(value)
 
+    def test_dot_segment_is_rejected(self):
+        value = marketplace()
+        value["plugins"][0]["source"] = "third_party/./plugin"
+        with self.assertRaisesRegex(CatalogValidationError, "UNSAFE_PLUGIN_SOURCE"):
+            validate_marketplace(value)
+
+    def test_windows_drive_path_is_rejected(self):
+        value = marketplace()
+        value["plugins"][0]["source"] = "C:/plugins/example"
+        with self.assertRaisesRegex(CatalogValidationError, "UNSAFE_PLUGIN_SOURCE"):
+            validate_marketplace(value)
+
     def test_non_string_description_is_rejected(self):
         value = marketplace()
         value["plugins"][0]["description"] = ["unexpected"]
