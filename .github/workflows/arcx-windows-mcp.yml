@@ -10,7 +10,7 @@ on:
       - "docs/windows/ARC_X_WINDOWS_MCP_QUICKSTART_V1.md"
       - ".github/workflows/arcx-windows-mcp.yml"
   push:
-    branches: [main]
+    branches: [Vmain]
     paths:
       - "tools/arcx_mcp/**"
       - "tests/arcx_mcp_contract_tests.py"
