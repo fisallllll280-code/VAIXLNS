@@ -9,7 +9,6 @@ import argparse
 import json
 import re
 import sys
-from pathlib import PurePosixPath
 from typing import Any
 
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
@@ -36,12 +35,13 @@ class CatalogValidationError(ValueError):
 
 
 def _safe_source_path(value: Any) -> bool:
-    if not isinstance(value, str) or not value or "\\" in value:
+    if not isinstance(value, str) or not value or "\\" in value or ":" in value:
         return False
-    path = PurePosixPath(value)
-    if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
+    if value.startswith("/") or value.endswith("/") or "//" in value:
         return False
-    return not value.startswith("/")
+    if any(ord(char) < 32 or ord(char) == 127 for char in value):
+        return False
+    return all(part not in {"", ".", ".."} for part in value.split("/"))
 
 
 def validate_marketplace(document: Any) -> list[dict[str, Any]]:
